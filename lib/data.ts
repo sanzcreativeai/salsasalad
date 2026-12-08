@@ -14,7 +14,7 @@ export const BRAND = {
   tagline: "Fresh. Bold. Healing.",
   philosophy: "Know what is on your plate. Eat the right food at the right time.",
   founded: 2024,
-  founder: "Jansi",
+  founder: "Jemima",
   city: "Chennai",
   kitchen: "Karapakkam, Chennai, Tamil Nadu, India",
   phone: "+91 70102 62208",
@@ -45,7 +45,7 @@ const WEEKDAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Frida
  * Resolved in the kitchen's own timezone, deliberately. `new Date().getDay()`
  * reads the *caller's* clock, which is wrong twice over: the build machine runs
  * UTC and is a day behind Chennai from 18:30 IST onward, and a customer abroad
- * would be shown their day rather than the day Jansi is actually cooking.
+ * would be shown their day rather than the day Jemima is actually cooking.
  *
  * CALLERS: never seed server-rendered state with this. The site is a static
  * export, so anything this returns at build time is frozen into the HTML. Call
@@ -248,7 +248,7 @@ export const PLAN_TERMS = [
 /* ---------------------------------------------------------------- delivery */
 
 /**
- * The three goal-based paths, in Jansi's own words (supplied 5 Dec).
+ * The three goal-based paths, in Jemima's own words (supplied 5 Dec).
  *
  * Verbatim, deliberately: this is her marketing copy, not mine to rewrite.
  * Two lines in it are flagged in the README's "Claims to settle" note — the
@@ -392,7 +392,7 @@ export const hasOwnPhoto = (item: MenuItem) => Boolean(item.image);
  *
  * Off while only 7 of the 34 items have a real photograph: a list of seven
  * thumbnails and twenty-seven "photo soon" boxes reads as unfinished, and a
- * purely typographic menu reads as deliberate. Flip this to true once Jansi
+ * purely typographic menu reads as deliberate. Flip this to true once Jemima
  * has supplied the rest and the whole list can carry images.
  */
 export const SHOW_ITEM_PHOTOS: boolean = false;
@@ -401,7 +401,7 @@ export const SHOW_ITEM_PHOTOS: boolean = false;
  * Categories that carry a header photograph.
  *
  * Only the two main bowl categories, and only because both point at a real
- * photograph of Jansi's food (grilled paneer, chicken tikka). Wraps, the
+ * photograph of Jemima's food (grilled paneer, chicken tikka). Wraps, the
  * fruit bowl and the boosters are stock shots, so they stay typographic rather
  * than showing someone else's food under her category heading. Breakfast has a
  * real photograph available too if it is ever wanted here.

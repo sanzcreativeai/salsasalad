@@ -112,7 +112,7 @@ export default function Hero() {
           <div data-hero-foot className="mt-9 flex items-center gap-5 border-t border-cream/12 pt-7">
             <span className="relative block h-16 w-16 shrink-0 overflow-hidden rounded-[3px] border border-gold/35 sm:h-[4.6rem] sm:w-[4.6rem]">
               <Image
-                src="/images/photo-fruit-bowl.webp"
+                src="/images/photo-fruit-bowl-sm.webp"
                 alt="Fresh seasonal fruit bowl"
                 fill
                 sizes="74px"

@@ -55,7 +55,7 @@ export default function Preloader() {
           />
         </svg>
         <span className="intro-mark">
-          <Image src="/images/logo.png" alt="" fill sizes="110px" className="object-cover" priority />
+          <Image src="/images/logo-320.webp" alt="" fill sizes="110px" className="object-cover" priority />
         </span>
         <p className="intro-word">SALSA SALAD</p>
       </div>

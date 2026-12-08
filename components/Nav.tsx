@@ -72,7 +72,7 @@ export default function Nav() {
                 scrolled ? "h-10 w-10" : "h-12 w-12"
               }`}
             >
-              <Image src="/images/logo.png" alt="" fill sizes="48px" className="object-cover" priority />
+              <Image src="/images/logo-320.webp" alt="" fill sizes="48px" className="object-cover" priority />
             </span>
             <span className="leading-none">
               <span

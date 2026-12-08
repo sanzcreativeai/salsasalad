@@ -9,7 +9,7 @@ request time, so it runs on any static host, and on the free tier of all of them
 ## Do these in this order
 
 The order matters: **the domain goes last.** Point `salsasalad.in` at the site only
-after Jansi has seen it and said yes, so nobody lands on a URL that is still being
+after Jemima has seen it and said yes, so nobody lands on a URL that is still being
 argued over.
 
 ### 1. Put the code in a private GitHub repo
@@ -24,7 +24,7 @@ git push -u origin main
 ```
 
 `.gitignore` already excludes `node_modules/`, `.next/`, `out/` and `out-artifact/`.
-Keep the repo **private** — it holds Jansi's full price list and the WhatsApp number.
+Keep the repo **private** — it holds Jemima's full price list and the WhatsApp number.
 
 Hosting from a repo rather than dragging a folder in is what makes steps 5 and 6
 possible. A drag-and-drop deploy cannot rebuild itself.
@@ -66,7 +66,7 @@ on a phone before going further:
 - `/story`, `/delivery`, `/contact`
 - every WhatsApp button opens a chat with +91 70102 62208 and a pre-filled message
 
-### 4. Show Jansi, on that temporary URL
+### 4. Show Jemima, on that temporary URL
 
 This is the step to not skip. Everything still outstanding in her column — the 27
 items without photos, the booster price, the fruit-bowl macros, the order cut-off,
@@ -132,7 +132,7 @@ Code cannot do this part, and it outranks everything in the repo for local searc
 
 ## What is still open
 
-**Needs Jansi**
+**Needs Jemima**
 - photos for 27 of the 34 items
 - booster price
 - fruit bowl: kcal and protein
@@ -149,10 +149,10 @@ Code cannot do this part, and it outranks everything in the repo for local searc
 - keep or soften "Life-Altering Healthy Lifestyle" and "Weight Loss Diet"
 - 3 stock tiles on the homepage, 1 stock breakfast shot on Our Story, and one gallery
   slide captioned with a real dish over a stock photo — all should be swapped for
-  Jansi's own images or pulled
+  Jemima's own images or pulled
 - final wording for the three paths, so the page metadata can be finished
 
-None of these block a deploy. They block telling Jansi it is finished.
+None of these block a deploy. They block telling Jemima it is finished.
 
 ---
 

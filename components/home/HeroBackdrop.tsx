@@ -1,10 +1,9 @@
-import Image from "next/image";
 
 /**
  * The hero's moving backdrop.
  *
  * There is no footage of the kitchen yet, so this builds the motion out of
- * Jansi's own photographs: a slow push-in on each, cross-dissolving through the
+ * Jemima's own photographs: a slow push-in on each, cross-dissolving through the
  * set. Every frame is a real dish she actually sells.
  *
  * WHEN REAL FOOTAGE ARRIVES: pass `video="/video/kitchen.webm"` and the stills
@@ -14,14 +13,21 @@ import Image from "next/image";
  * The animation is pure CSS so it survives with JavaScript disabled, and
  * `prefers-reduced-motion` freezes it on the first frame rather than hiding it.
  */
+/**
+ * Sized derivatives, not the originals. These sit behind a scrim at low
+ * contrast, so they never need the full-resolution menu photographs — those
+ * are ~1030 KiB for the set and were being downloaded in full on a 390px
+ * phone. 820w for phones and tablets, 1600w above that: ~355 KiB and ~805 KiB.
+ * The browser picks one per frame from srcset; it never fetches both.
+ */
 const FRAMES = [
-  { src: "/images/items/multi-sprouts.webp", drift: "-2.5%, -1.5%" },
-  { src: "/images/items/grilled-paneer.webp", drift: "2%, -2%" },
-  { src: "/images/items/chicken-tikka.webp", drift: "-1.5%, 2%" },
-  { src: "/images/items/caesar-veg.webp", drift: "2.5%, 1.5%" },
-  { src: "/images/items/grilled-chicken.webp", drift: "-2%, -2.5%" },
-  { src: "/images/items/muesli.webp", drift: "1.5%, 2.5%" },
-  { src: "/images/items/tiramisu-chia.webp", drift: "-2.5%, 1%" },
+  { id: "multi-sprouts", drift: "-2.5%, -1.5%" },
+  { id: "grilled-paneer", drift: "2%, -2%" },
+  { id: "chicken-tikka", drift: "-1.5%, 2%" },
+  { id: "caesar-veg", drift: "2.5%, 1.5%" },
+  { id: "grilled-chicken", drift: "-2%, -2.5%" },
+  { id: "muesli", drift: "1.5%, 2.5%" },
+  { id: "tiramisu-chia", drift: "-2.5%, 1%" },
 ];
 
 const CYCLE = 42; // seconds for the full set; each frame holds ~6s
@@ -36,14 +42,14 @@ export default function HeroBackdrop({ video }: { video?: string }) {
           muted
           loop
           playsInline
-          poster={FRAMES[0].src}
+          poster={`/images/hero/${FRAMES[0].id}-s.webp`}
         >
           <source src={video} />
         </video>
       ) : (
         FRAMES.map((f, i) => (
           <div
-            key={f.src}
+            key={f.id}
             className="hero-frame absolute inset-0"
             style={
               {
@@ -55,13 +61,24 @@ export default function HeroBackdrop({ video }: { video?: string }) {
               } as React.CSSProperties
             }
           >
-            <Image
-              src={f.src}
-              alt=""
-              fill
+            {/* A plain <img>: the build is a static export with
+                images.unoptimized, so next/image emits no srcset of its own and
+                would ship one full-size file to every device. Written by hand,
+                the browser gets a real choice. Only the first frame competes
+                for bandwidth with the headline; the rest are explicitly
+                deprioritised so they load after the page is usable. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/images/hero/${f.id}-l.webp`}
+              srcSet={`/images/hero/${f.id}-s.webp 820w, /images/hero/${f.id}-l.webp 1600w`}
               sizes="100vw"
-              priority={i === 0}
-              className="object-cover"
+              alt=""
+              width={1600}
+              height={1200}
+              decoding="async"
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "low"}
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
         ))

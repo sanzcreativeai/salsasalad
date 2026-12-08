@@ -57,7 +57,7 @@ export default function Seal({
         className="relative block overflow-hidden rounded-[22%]"
         style={{ width: size * 0.5, height: size * 0.5 }}
       >
-        <Image src="/images/logo.png" alt="" fill sizes="120px" className="object-cover" />
+        <Image src="/images/logo-320.webp" alt="" fill sizes="120px" className="object-cover" />
       </span>
     </div>
   );

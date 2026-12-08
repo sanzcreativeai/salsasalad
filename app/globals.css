@@ -363,7 +363,11 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 /* ======================================================== FLOATING DISHES === */
 .dish { position: absolute; pointer-events: none; z-index: 0; will-change: transform;
   perspective: 820px; }
-.dish img { display: block; width: 100%; height: 100%; border-radius: 999px;
+/* .dish is positioned against the section; .dish-inline sits in normal flow so
+   it can align to a grid column instead of the viewport. Same look, same motion. */
+.dish-inline { position: relative; pointer-events: none; perspective: 820px;
+  aspect-ratio: 1; will-change: transform; }
+.dish img, .dish-inline img { display: block; width: 100%; height: 100%; border-radius: 999px;
   filter: drop-shadow(0 26px 40px rgb(17 43 27 / 0.34)); }
 /* idle drift lives on an inner element so it never fights GSAP's parallax */
 .dish-drift { display: block; width: 100%; height: 100%;

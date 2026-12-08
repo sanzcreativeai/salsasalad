@@ -78,12 +78,12 @@ export default function StoryPage() {
                 <p className="eyebrow">From the founder</p>
               </div>
 
-              {/* Jansi's own photograph, supplied 6 Dec. Shown at every width —
+              {/* The founder's own photograph, supplied 6 Dec. Shown at every width —
                   a real founder's face is worth more on a phone than on a desktop. */}
               <figure data-enter3d className="keyline keyline-inset mt-8 rounded-[3px] p-2.5">
                 <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-[2px]">
                   <Image
-                    src="/images/founder-jansi.webp"
+                    src="/images/founder-jemima.webp"
                     alt={`${BRAND.founder}, founder of Salsa Salad, with two of her bowls`}
                     fill
                     sizes="(max-width: 1024px) 88vw, 32vw"
@@ -95,7 +95,7 @@ export default function StoryPage() {
 
             <div data-stagger>
               <p data-anim="fade-up" className="h3 max-w-2xl !leading-[1.45] text-green">
-                Hi, I&rsquo;m Jansi. I started Salsa Salad in 2024 in Chennai with one simple idea:
+                Hi, I&rsquo;m {BRAND.founder}. I started Salsa Salad in 2024 in Chennai with one simple idea:
                 clean, honest food that people can trust.
               </p>
 

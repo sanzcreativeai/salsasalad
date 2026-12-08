@@ -3,7 +3,7 @@ import Image from "next/image";
 /**
  * The week, assembling.
  *
- * Seven of Jansi's real bowls fly in from the edges and compose into a
+ * Seven of Jemima's real bowls fly in from the edges and compose into a
  * flat-lay as you scroll. Every medallion is a photograph of a dish she
  * actually sells — nothing here is illustrated or generated.
  *

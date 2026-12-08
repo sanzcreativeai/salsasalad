@@ -2,13 +2,13 @@ import Image from "next/image";
 import LightField from "@/components/LightField";
 
 const SHOTS = [
-  { src: "/images/items/grilled-paneer.webp",  t: "Grilled Paneer Bowl",  m: "Tuesday · 548 kcal · 26 g protein",   a: "Grilled paneer bowl with sweetcorn, olives, carrot and peppers" },
-  { src: "/images/items/chicken-tikka.webp",   t: "Chicken Tikka Bowl",   m: "Monday · 400 kcal · 42 g protein",    a: "Chicken tikka bowl with mango, beetroot, cucumber and jalapeños" },
-  { src: "/images/items/tiramisu-chia.webp",   t: "Tiramisu Chia Oats",   m: "Tuesday · 550 kcal · 26 g protein",   a: "Tiramisu chia oats dusted with cocoa, topped with kiwi and grapes" },
-  { src: "/images/items/multi-sprouts.webp",   t: "Multi-Sprouts Bowl",   m: "Monday · 397 kcal · 18 g protein",    a: "Multi-sprouts bowl with baby corn, peppers, tomatoes and olives" },
-  { src: "/images/items/grilled-chicken.webp", t: "Grilled Chicken Bowl", m: "Tuesday · 473 kcal · 49 g protein",   a: "Grilled chicken bowl with basil, peppers, carrot and olives" },
-  { src: "/images/items/muesli.webp",          t: "Muesli Oats Bowl",     m: "Thursday · 608 kcal · 24 g protein",  a: "Muesli oats bowl with blueberries, apple, orange and seeds" },
-  { src: "/images/items/caesar-veg.webp",      t: "Caesar Bowl (veg)",    m: "Saturday · 493 kcal · 26 g protein",  a: "Vegetarian caesar bowl with paneer, olives, courgette and tomato" },
+  { src: "/images/items/grilled-paneer-card.webp",  t: "Grilled Paneer Bowl",  m: "Tuesday · 548 kcal · 26 g protein",   a: "Grilled paneer bowl with sweetcorn, olives, carrot and peppers" },
+  { src: "/images/items/chicken-tikka-card.webp",   t: "Chicken Tikka Bowl",   m: "Monday · 400 kcal · 42 g protein",    a: "Chicken tikka bowl with mango, beetroot, cucumber and jalapeños" },
+  { src: "/images/items/tiramisu-chia-card.webp",   t: "Tiramisu Chia Oats",   m: "Tuesday · 550 kcal · 26 g protein",   a: "Tiramisu chia oats dusted with cocoa, topped with kiwi and grapes" },
+  { src: "/images/items/multi-sprouts-card.webp",   t: "Multi-Sprouts Bowl",   m: "Monday · 397 kcal · 18 g protein",    a: "Multi-sprouts bowl with baby corn, peppers, tomatoes and olives" },
+  { src: "/images/items/grilled-chicken-card.webp", t: "Grilled Chicken Bowl", m: "Tuesday · 473 kcal · 49 g protein",   a: "Grilled chicken bowl with basil, peppers, carrot and olives" },
+  { src: "/images/items/muesli-card.webp",          t: "Muesli Oats Bowl",     m: "Thursday · 608 kcal · 24 g protein",  a: "Muesli oats bowl with blueberries, apple, orange and seeds" },
+  { src: "/images/items/caesar-veg-card.webp",      t: "Caesar Bowl (veg)",    m: "Saturday · 493 kcal · 26 g protein",  a: "Vegetarian caesar bowl with paneer, olives, courgette and tomato" },
   { src: "/images/photo-wrap.webp",            t: "Paneer Tikka Wrap",    m: "Wednesday · from ₹159",               a: "Paneer tikka wrap cut open, filled with spiced paneer and peppers" },
 ];
 

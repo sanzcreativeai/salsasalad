@@ -35,7 +35,7 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3.5">
               <span className="relative block h-14 w-14 overflow-hidden rounded-[11px]">
-                <Image src="/images/logo.png" alt="Salsa Salad" fill sizes="56px" className="object-cover" />
+                <Image src="/images/logo-320.webp" alt="Salsa Salad" fill sizes="56px" className="object-cover" />
               </span>
               <span>
                 <span className="block font-serif text-lg tracking-[0.06em] text-cream">SALSA SALAD</span>

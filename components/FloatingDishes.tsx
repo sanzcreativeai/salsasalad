@@ -18,9 +18,10 @@ const SETS: Record<string, Dish[]> = {
   hero: [
     { id: "multi-sprouts", pos: "left-[-2.5rem] top-[63%] hidden lg:block", size: 138, depth: 0.14, dur: 9, lag: 0, spin: 4, ring: true },
   ],
-  // The left column here is deliberately empty — a dish earns that space.
+  // Only the right-hand drifter. The left column's medallion is NOT here: it is
+  // rendered inside the column itself, so it aligns to the text grid rather than
+  // to a percentage of the viewport (which drifts out of line on wide screens).
   story: [
-    { id: "caesar-veg",    pos: "left-[7%] top-[46%] hidden lg:block",        size: 152, depth: 0.17, dur: 10,   lag: 0.4, spin: -4, ring: true },
     { id: "tiramisu-chia", pos: "right-[-3rem] bottom-[8%] hidden md:block",  size: 126, depth: 0.22, dur: 12.5, lag: 1.9, spin: 5 },
   ],
   plans: [

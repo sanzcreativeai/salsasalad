@@ -4,7 +4,7 @@ import {
   createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode,
 } from "react";
 import { X, Minus, Plus, Trash2 } from "lucide-react";
-import { rupees } from "@/lib/data";
+import { BRAND, rupees } from "@/lib/data";
 import { composeOrderMessage, linesTotal, waLink, type OrderLine } from "@/lib/whatsapp";
 
 type Ctx = {
@@ -204,7 +204,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
             )}
             {showLines && lines.length > 0 && !complete && (
               <p className="-mt-5 mb-6 text-[0.78rem] text-muted">
-                Some items are not priced yet — Jansi will confirm those with you.
+                Some items are not priced yet — {BRAND.founder} will confirm those with you.
               </p>
             )}
 
@@ -222,23 +222,33 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                 />
                 <p className="mt-2.5 text-[0.78rem] leading-relaxed text-muted">
                   Edit anything above — add your address, change the day. It opens in WhatsApp ready to send.
-                  Your order is confirmed once Jansi replies.
+                  Your order is confirmed once {BRAND.founder} replies.
                 </p>
               </>
             )}
           </div>
 
           <footer className="border-t border-gold/25 px-6 py-5">
-            <a
-              href={canSend ? waLink(draft) : undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => canSend && setIsOpen(false)}
-              aria-disabled={!canSend}
-              className={`btn btn-solid w-full ${canSend ? "" : "pointer-events-none opacity-40"}`}
-            >
-              Send on WhatsApp
-            </a>
+            {/* An anchor with no href is not a link — it is an element that
+                looks like one, which both crawlers and screen readers get
+                wrong. With nothing in the order this is a disabled button,
+                which is what it actually is; it becomes a real link only when
+                there is something to send. */}
+            {canSend ? (
+              <a
+                href={waLink(draft)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="btn btn-solid w-full"
+              >
+                Send on WhatsApp
+              </a>
+            ) : (
+              <button type="button" disabled className="btn btn-solid w-full opacity-40">
+                Send on WhatsApp
+              </button>
+            )}
             {showLines && lines.length > 0 && (
               <button
                 onClick={clear}

@@ -9,7 +9,7 @@ export const GEO = { lat: 12.9165, lng: 80.2297 } as const;
 /**
  * Neighbourhoods inside the free 5 km radius of the Karapakkam kitchen.
  * Delivery is measured by distance, not by area, so treat this as the list we
- * advertise — worth confirming with Jansi before launch.
+ * advertise — worth confirming with the founder before launch.
  */
 export const AREAS = [
   "Karapakkam", "Thoraipakkam", "Perungudi", "Sholinganallur",
@@ -47,7 +47,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   story: {
     title: "Our Story — Clean, Honest Food from Chennai",
     description:
-      "Jansi started Salsa Salad in Chennai in 2024 with one idea: clean, honest food you can trust, with the calories and macros printed on every item.",
+      `${BRAND.founder} started Salsa Salad in Chennai in 2024 with one idea: clean, honest food you can trust, with the calories and macros printed on every item.`,
     path: "/story/",
   },
   menu: {

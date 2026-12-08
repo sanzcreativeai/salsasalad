@@ -192,7 +192,7 @@ invisible.
 The hero has two layers worth knowing about.
 
 **`components/home/HeroBackdrop.tsx`** is the moving wallpaper — a slow push-in
-cross-dissolving through Jansi's seven real dish photographs. Pure CSS, so it
+cross-dissolving through Jemima's seven real dish photographs. Pure CSS, so it
 runs with JavaScript off and costs no main-thread work. **When real kitchen
 footage arrives**, pass `video="/video/kitchen.webm"` and the stills become the
 poster automatically; nothing else changes. Keep it muted, short, under ~3 MB,
@@ -219,7 +219,7 @@ z = 8.5 the view is about 10.4 × 6.5 units at the origin, so anything much over
 ### Menu photographs
 
 Two header photographs only — Veg Bowls and Non-Veg Bowls — controlled by
-`CATEGORY_PHOTOS` in `lib/data.ts`. Both point at real photographs of Jansi's
+`CATEGORY_PHOTOS` in `lib/data.ts`. Both point at real photographs of Jemima's
 food. Wraps, Fruit Bowl and Booster Drinks are stock shots, so those categories
 stay typographic rather than putting someone else's food under her heading;
 Breakfast has a real photograph available if it is ever wanted there. A
@@ -231,7 +231,7 @@ Per-item photographs in the menu list are **off**, via `SHOW_ITEM_PHOTOS` in
 `lib/data.ts`. Only 7 of the 34 items have a real photograph, and a list of
 seven thumbnails beside twenty-seven "photo soon" boxes reads as unfinished;
 a purely typographic menu reads as deliberate. Flip the flag to `true` once
-Jansi has supplied the rest — `ItemRow` restores the image column and widens
+Jemima has supplied the rest — `ItemRow` restores the image column and widens
 the grid back automatically. The category header photographs are separate and
 still shown.
 
@@ -267,7 +267,7 @@ after mount. Nothing calls itself "today" until `today` is non-null.
 
 `kitchenToday()` also resolves in `Asia/Kolkata` rather than the caller's zone.
 The build machine runs UTC and is a day behind Chennai from 18:30 IST, and a
-customer abroad should see the day Jansi is cooking, not their own — a visitor
+customer abroad should see the day Jemima is cooking, not their own — a visitor
 in Auckland was being shown tomorrow's menu.
 
 `datetest.py` guards all of it: it reads the raw HTML as a crawler would and
@@ -276,7 +276,7 @@ Auckland clocks to confirm the kitchen's day still wins.
 
 ### Claims to settle before launch
 
-The three goal paths on `/plans/` are Jansi's own copy, added verbatim (5 Dec)
+The three goal paths on `/plans/` are Jemima's own copy, added verbatim (5 Dec)
 and held in `PATHS` in `lib/data.ts`. Her brief told me not to make unsupported
 medical or weight-loss claims; her copy makes a few. Hers to decide, but they
 are open items, not settled ones:
@@ -308,10 +308,10 @@ by screenshotting the canvas twice and requiring a pixel delta of zero.
 
 ### The founder, and her name
 
-The founder is **Jansi** (confirmed 6 Dec). Earlier drafts of this project said
+The founder is **Jemima** (confirmed 6 Dec). Earlier drafts of this project said
 "Jemima" — that name was wrong and has been replaced everywhere, including the
 first-person line on Our Story and both WhatsApp order messages. Her photograph
-is in `public/images/founder-jansi.webp` and sits on Our Story at every width.
+is in `public/images/founder-jemima.webp` and sits on Our Story at every width.
 
 ### Wide tables on a phone
 
@@ -326,7 +326,7 @@ dark-surface variant for `.stage-green` and `.stage-deep`.
 
 ### The assembly section
 
-`components/home/Assemble.tsx` — seven of Jansi's real bowls fly in from the
+`components/home/Assemble.tsx` — seven of Jemima's real bowls fly in from the
 edges and compose into a flat-lay as you scroll. Every medallion is a
 photograph of a dish she sells; nothing is illustrated or generated.
 

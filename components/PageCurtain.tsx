@@ -78,7 +78,7 @@ export default function PageCurtain() {
   return (
     <div className={`curtain curtain-${phase}`} aria-hidden="true">
       <span className="curtain-mark">
-        <Image src="/images/logo.png" alt="" fill sizes="72px" className="object-cover" />
+        <Image src="/images/logo-320.webp" alt="" fill sizes="72px" className="object-cover" />
       </span>
     </div>
   );

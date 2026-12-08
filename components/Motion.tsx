@@ -51,17 +51,32 @@ export default function Motion() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    /* ------------------------------------------------------ smooth scroll */
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.6,
-    });
-    lenis.on("scroll", ScrollTrigger.update);
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
+    /* ------------------------------------------------------ smooth scroll
+     * Desktop only, and deliberately so.
+     *
+     * Lenis replaces native scrolling with a JS rAF loop. On a mouse wheel
+     * that turns a notchy 100px jump into a glide and is worth the cost. On a
+     * touchscreen there is nothing to fix: iOS and Android already scroll at
+     * display refresh rate on the compositor thread, off the main thread
+     * entirely. Running Lenis there takes that work back onto a slower CPU,
+     * fights the OS momentum curve, and measured ~1s of scripting on a
+     * throttled mobile profile. ScrollTrigger drives itself from native
+     * scroll events when Lenis is absent, so every reveal still fires.
+     */
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const lenis = finePointer
+      ? new Lenis({
+          duration: 1.05,
+          easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          wheelMultiplier: 0.9,
+        })
+      : null;
+    const raf = lenis ? (time: number) => lenis.raf(time * 1000) : null;
+    if (lenis && raf) {
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     const cleanups: (() => void)[] = [];
 
@@ -449,8 +464,8 @@ export default function Motion() {
       window.clearTimeout(introBackstop);
       cleanups.forEach((fn) => fn());
       ctx.revert();
-      gsap.ticker.remove(raf);
-      lenis.destroy();
+      if (raf) gsap.ticker.remove(raf);
+      lenis?.destroy();
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, [pathname]);
