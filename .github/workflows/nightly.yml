@@ -1,0 +1,33 @@
+# Nightly rebuild.
+#
+# WHY THIS EXISTS: the site is a static export. The week rail works out "today"
+# in the visitor's browser, so a human always sees the right day — but the HTML
+# a crawler downloads was written at build time, so without this it would tell
+# Google "today" is whatever day the site was last deployed. The copyright year
+# would freeze the same way.
+#
+# It does not build anything itself. It pings the host's build hook, and the
+# host rebuilds from the latest commit.
+#
+# SETUP (once):
+#   Netlify → Site configuration → Build & deploy → Build hooks → Add build hook
+#   Vercel  → Settings → Git → Deploy Hooks → Create hook
+#   Copy the URL it gives you, then in GitHub:
+#   Settings → Secrets and variables → Actions → New repository secret
+#     Name:  BUILD_HOOK_URL
+#     Value: the URL you copied
+name: Nightly rebuild
+
+on:
+  schedule:
+    # 19:20 UTC = 00:50 IST. Past midnight in Chennai, so the new day is live
+    # before anyone is awake to look.
+    - cron: "20 19 * * *"
+  workflow_dispatch: # lets you trigger it by hand from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger host rebuild
+        run: curl -fsS -X POST -d '{}' "${{ secrets.BUILD_HOOK_URL }}"
