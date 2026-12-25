@@ -60,15 +60,12 @@ export default function DietitianPage() {
 
       {/* ------------------------------------------------------- profile */}
       <section id="profile" className="border-b border-warmgrey">
-        <div className="shell grid grid-cols-1 gap-10 py-12 lg:grid-cols-[0.7fr_1fr] lg:py-16">
-          <div data-reveal className="card flex min-h-[320px] flex-col items-center justify-center gap-2 p-8 text-center">
-            <span className="eyebrow">Content placeholder</span>
-            <h3 className="t-headline-sm text-charcoal">Dietitian portrait</h3>
-            <p className="t-body text-subtle">Professional photograph of {DIETITIAN.name} to be supplied.</p>
-          </div>
-
-          <div data-reveal data-reveal-delay="60" className="flex flex-col gap-5">
-            <div>
+        {/* No portrait: the client has confirmed one will not be supplied, so
+            the profile runs the full width rather than leaving a column that
+            an empty frame used to hold. */}
+        <div className="shell py-12 lg:py-16">
+          <div data-reveal className="flex flex-col gap-5">
+            <div className="max-w-3xl">
               <span className="eyebrow">Our dietitian</span>
               <h2 className="mt-1 t-headline text-olive">{DIETITIAN.name}</h2>
               <p className="t-body mt-2 text-charcoal">
@@ -77,7 +74,7 @@ export default function DietitianPage() {
               </p>
             </div>
 
-            <dl className="card grid grid-cols-1 gap-x-8 gap-y-5 p-6 sm:grid-cols-2">
+            <dl className="card grid grid-cols-1 gap-x-8 gap-y-5 p-6 sm:grid-cols-2 lg:grid-cols-4">
               <div><dt className="eyebrow">Role at Salsa Salad</dt><dd className="mt-1 t-title text-charcoal">Menu review &amp; clinical dietetics</dd></div>
               <div><dt className="eyebrow">Practice</dt><dd className="mt-1 t-title text-charcoal">{DIETITIAN.practiceRole}, {DIETITIAN.practice}</dd></div>
               <div><dt className="eyebrow">Areas of focus</dt><dd className="mt-1 t-title text-charcoal">{DIETITIAN.focus.join(", ")}</dd></div>
@@ -90,12 +87,12 @@ export default function DietitianPage() {
               </div>
             </dl>
 
-            <div className="card flex flex-col gap-4 p-6">
+            <div className="card grid grid-cols-1 gap-4 p-6 lg:grid-cols-2 lg:gap-8">
               <div>
                 <span className="eyebrow">Verified qualifications (placeholder)</span>
                 <p className="mt-1 t-body text-subtle">Formal qualifications and registrations to be supplied.</p>
               </div>
-              <div className="border-t border-warmgrey pt-4">
+              <div className="border-t border-warmgrey pt-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
                 <span className="eyebrow">Relevant experience &amp; background (placeholder)</span>
                 <p className="mt-1 t-body text-subtle">
                   Short bio and clinical experience to be supplied — in their own words, and how they collaborate

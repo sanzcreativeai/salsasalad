@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { rupees } from "@/lib/data";
-import { MENU_ROWS, MENU_TABS, SORTS, sortRows } from "@/lib/menu";
+import { MENU_ROWS, MENU_TABS, SORTS, sortRows, type MenuRow } from "@/lib/menu";
 import { DietTag, DishPhoto } from "@/components/Bits";
 import { useOrder } from "@/components/OrderProvider";
 
@@ -24,6 +24,12 @@ export default function MenuClient() {
     });
     return sortRows(filtered, sort);
   }, [category, diet, day, sort]);
+
+  /* Split for layout, not for ranking: the chosen sort has already run, and
+     each group keeps that order. Mixing the two kinds in one row is what
+     produced the uneven card heights. */
+  const withPhoto = useMemo(() => rows.filter((r) => r.image), [rows]);
+  const withoutPhoto = useMemo(() => rows.filter((r) => !r.image), [rows]);
 
   const reset = () => { setCategory("all"); setDiet("all"); setDay("all"); };
 
@@ -107,56 +113,81 @@ export default function MenuClient() {
           <button type="button" onClick={reset} className="btn btn-primary">Reset filters</button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-8 pt-8 sm:grid-cols-2 lg:grid-cols-3">
-          {rows.map((r) => (
-            <article key={r.key} className="card card-hover flex flex-col justify-between overflow-hidden">
-              {/* A photograph only where the kitchen has supplied one. The
-                  27 dishes without one get no image area at all rather than a
-                  placeholder: a page of empty boxes reads as broken, whereas a
-                  typographic card reads as deliberate. "Recommended" sorts the
-                  photographed dishes to the top, so the page opens on pictures
-                  and settles into a clean list. */}
-              {r.image && <DishPhoto src={r.image} alt={`${r.name} from Salsa Salad`} />}
-              <div className="flex flex-1 flex-col justify-between gap-4 p-5">
-                {/* Name and figures stay together; only the price row is
-                    pushed to the foot of the card. A card without a photo is
-                    stretched to match a photographed one in the same row, and
-                    if the macros sat in the lower group that slack opened up
-                    between the dish name and its own nutrition line. */}
-                <div>
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <DietTag diet={r.diet} />
-                    <span className="t-label-sm text-subtle">{r.day}</span>
-                  </div>
-                  <h2 className="t-title text-charcoal">{r.name}</h2>
-                  {r.note && <p className="t-body mt-1 text-subtle">{r.note}</p>}
-                  <div className="mt-3 border-t border-warmgrey pt-3 t-label-sm tabular-nums text-subtle">
-                    {r.size}
-                    {r.kcal !== null && ` • ${r.kcal} kcal`}
-                    {r.protein !== null && ` • ${r.protein}g protein`}
-                    {r.carbs !== undefined && ` • ${r.carbs}g carbs`}
-                    {r.fat !== undefined && ` • ${r.fat}g fat`}
-                  </div>
+        /* Photographed dishes and typographic ones are laid out as two grids,
+           never mixed in one row. Sharing a row forces every card to the
+           tallest card's height, which either opens dead space inside the
+           short card or — with items-start — leaves ragged bottoms. Split in
+           two, every card in a row is the same kind, so heights match and the
+           price lines align straight across. The chosen sort is applied
+           inside each group. */
+        <div className="flex flex-col gap-8 pt-8">
+          {withPhoto.length > 0 && (
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {withPhoto.map((r) => <DishCard key={r.key} r={r} add={add} />)}
+            </div>
+          )}
+          {withoutPhoto.length > 0 && (
+            <section aria-label="Dishes without a photograph" className="flex flex-col gap-6">
+              {/* Labelled so the second block reads as its own section rather
+                  than a sort that has gone wrong: each block is sorted, and
+                  the label is what makes that legible. When the kitchen
+                  supplies the remaining photographs this block empties and
+                  the page collapses back to a single grid on its own. */}
+              {withPhoto.length > 0 && (
+                <div className="flex items-center gap-4 border-t border-warmgrey pt-6">
+                  <span className="eyebrow">Also on the menu</span>
                 </div>
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="t-title tabular-nums text-olive">
-                      {r.price !== null ? rupees(r.price) : "Price TBC"}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => add({ key: r.key, name: r.name, day: r.day, unitPrice: r.price })}
-                      className="btn btn-primary min-h-10 px-4 py-2 text-[13px]"
-                    >
-                      Add to order
-                    </button>
-                  </div>
-                </div>
+              )}
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                {withoutPhoto.map((r) => <DishCard key={r.key} r={r} add={add} />)}
               </div>
-            </article>
-          ))}
+            </section>
+          )}
         </div>
       )}
     </>
+  );
+}
+
+/** One dish. The body is a column with the price pinned to its foot, so that
+ *  within a grid of same-kind cards every price sits on one line. */
+function DishCard({ r, add }: { r: MenuRow; add: (l: { key: string; name: string; day: string; unitPrice: number | null }) => void }) {
+  return (
+    <article className="card card-hover flex flex-col overflow-hidden">
+      {/* A photograph only where the kitchen has supplied one. The dishes
+          without one get no image area at all rather than a placeholder: a
+          page of empty boxes reads as broken, a typographic card reads as
+          deliberate. */}
+      {r.image && <DishPhoto src={r.image} alt={`${r.name} from Salsa Salad`} />}
+      <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+        <div>
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <DietTag diet={r.diet} />
+            <span className="t-label-sm text-subtle">{r.day}</span>
+          </div>
+          <h2 className="t-title text-charcoal">{r.name}</h2>
+          {r.note && <p className="t-body mt-1 text-subtle">{r.note}</p>}
+          <div className="mt-3 border-t border-warmgrey pt-3 t-label-sm tabular-nums text-subtle">
+            {r.size}
+            {r.kcal !== null && ` • ${r.kcal} kcal`}
+            {r.protein !== null && ` • ${r.protein}g protein`}
+            {r.carbs !== undefined && ` • ${r.carbs}g carbs`}
+            {r.fat !== undefined && ` • ${r.fat}g fat`}
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="t-title tabular-nums text-olive">
+            {r.price !== null ? rupees(r.price) : "Price TBC"}
+          </span>
+          <button
+            type="button"
+            onClick={() => add({ key: r.key, name: r.name, day: r.day, unitPrice: r.price })}
+            className="btn btn-primary min-h-10 px-4 py-2 text-[13px]"
+          >
+            Add to order
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }

@@ -67,17 +67,35 @@ with sync_playwright() as p:
           "(Small)" in body and "(Large)" in body)
     check("Wrap carries carbs and fat", "g carbs" in body or "carbs" in body)
 
+    # The grid is deliberately two blocks — photographed dishes, then the
+    # rest under an "Also on the menu" label — so that no row mixes a photo
+    # card with a shorter text card. The sort therefore runs inside each
+    # block, and that is what these two checks assert. When the kitchen
+    # supplies the remaining photographs the second block empties and these
+    # become a single-list check on their own.
+    def by_block(expr):
+        return pg.evaluate("""(expr) => [...document.querySelectorAll('main .grid')]
+            .map(g => [...g.querySelectorAll('article')]
+                .map(a => { const m = a.innerText.match(new RegExp(expr)); return m ? +m[1].replace(/,/g,'') : null; })
+                .filter(n => n !== null))
+            .filter(b => b.length > 1)""", expr)
+
     pg.select_option("#sort-select", "price-asc"); pg.wait_for_timeout(500)
-    prices = pg.evaluate("""() => [...document.querySelectorAll('article')]
-        .map(a => { const m = a.innerText.match(/₹([\\d,]+)/); return m ? +m[1].replace(/,/g,'') : null; })
-        .filter(n => n !== null)""")
-    check("Sort by price is ascending", prices == sorted(prices), f"{prices[:6]}")
+    blocks = by_block("\u20b9([\\d,]+)")
+    check("Sort by price is ascending within each block",
+          len(blocks) > 0 and all(b == sorted(b) for b in blocks),
+          f"{[b[:4] for b in blocks]}")
 
     pg.select_option("#sort-select", "protein-desc"); pg.wait_for_timeout(500)
-    prot = pg.evaluate("""() => [...document.querySelectorAll('article')]
-        .map(a => { const m = a.innerText.match(/(\\d+)g protein/); return m ? +m[1] : null; })
-        .filter(n => n !== null)""")
-    check("Sort by protein is descending", prot == sorted(prot, reverse=True), f"{prot[:6]}")
+    blocks = by_block("(\\d+)g protein")
+    check("Sort by protein is descending within each block",
+          len(blocks) > 0 and all(b == sorted(b, reverse=True) for b in blocks),
+          f"{[b[:4] for b in blocks]}")
+
+    # And the label that makes the split legible must actually be on the page.
+    # .eyebrow renders uppercase, so compare case-insensitively.
+    check("Second block is labelled",
+          "also on the menu" in pg.inner_text("main").lower())
 
     pg.get_by_role("button", name="Booster Drinks").click()
     pg.get_by_role("button", name="Non-Veg", exact=True).click(); pg.wait_for_timeout(500)

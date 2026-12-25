@@ -33,6 +33,8 @@ export default function StoryPage() {
         title="Good food, made with a little more love."
         blurb="At Salsa Salad, we believe eating well should feel simple, enjoyable and delicious."
         image="/images/founder-jemima.webp"
+        imageWidth={900}
+        imageHeight={1125}
         imageAlt={`${BRAND.founder}, founder of ${BRAND.name}, with bowls in the Karapakkam kitchen`}
       />
 

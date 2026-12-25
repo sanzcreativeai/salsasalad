@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
  * both shapes appear across their seven pages.
  */
 export default function PageHero({
-  eyebrow, title, blurb, actions, image, imageAlt,
+  eyebrow, title, blurb, actions, image, imageAlt, imageWidth, imageHeight,
 }: {
   eyebrow: string;
   title: string;
@@ -16,6 +16,10 @@ export default function PageHero({
   actions?: ReactNode;
   image?: string;
   imageAlt?: string;
+  /** The photograph's real pixel size. It sets the aspect ratio the browser
+   *  reserves, so a wrong value here would stretch the picture. */
+  imageWidth?: number;
+  imageHeight?: number;
 }) {
   const text = (
     <div data-reveal className="flex max-w-2xl flex-col gap-4">
@@ -36,13 +40,18 @@ export default function PageHero({
 
   return (
     <section className="border-b border-warmgrey">
-      <div className="shell grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
+      <div className="shell grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-[1fr_minmax(0,420px)] lg:py-16">
         {text}
+        {/* The photograph keeps its own proportions — height follows width,
+            nothing is cropped. Both hero photographs on this site are
+            portraits; the previous fixed 420px box letterboxed them, cutting
+            the top and bottom off the frame. The image column is capped at
+            420px so that a tall portrait cannot run away with the section. */}
         <figure data-reveal data-reveal-delay="80" className="overflow-hidden rounded-md border border-warmgrey bg-surface">
           <Image
-            src={image} alt={imageAlt ?? ""} width={900} height={675} priority
-            sizes="(min-width: 1024px) 576px, 100vw"
-            className="h-[280px] w-full object-cover sm:h-[360px] lg:h-[420px]"
+            src={image} alt={imageAlt ?? ""} width={imageWidth ?? 900} height={imageHeight ?? 1125} priority
+            sizes="(min-width: 1024px) 420px, 100vw"
+            className="h-auto w-full"
           />
         </figure>
       </div>

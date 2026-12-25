@@ -39,6 +39,8 @@ export default function PlansPage() {
         blurb="Choose meals that fit your routine, your preferences and your day. Pay once in advance and we deliver door to door across Chennai."
         actions={<a href="#build" className="btn btn-primary">Explore meal plans</a>}
         image="/images/items/grilled-paneer-card.webp"
+        imageWidth={900}
+        imageHeight={1200}
         imageAlt="A freshly prepared 750 mL Salsa Salad bowl"
       />
 
