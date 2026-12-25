@@ -1,146 +1,134 @@
 import type { Metadata } from "next";
-import { breadcrumbLd, jsonLd, pageMeta } from "@/lib/seo";
-import { AtSign, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
-import { BRAND, DELIVERY, TBC } from "@/lib/data";
+import { MessageCircle, Phone } from "lucide-react";
+import { BRAND, DELIVERY, DELIVERY_AREAS, FAQS } from "@/lib/data";
+import { breadcrumbLd, faqLd, jsonLd, pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
+import { Faq, SectionHead } from "@/components/Bits";
 import ContactForm from "@/components/ContactForm";
-import { Pending } from "@/components/Bits";
 
-export const metadata: Metadata = pageMeta("contact");
+const meta = pageMeta("contact");
+export const metadata: Metadata = {
+  title: meta.title, description: meta.description,
+  alternates: meta.alternates, openGraph: meta.openGraph, twitter: meta.twitter,
+};
 
 export default function ContactPage() {
-  const cards = [
-    {
-      icon: MessageCircle,
-      label: "WhatsApp",
-      value: BRAND.phone,
-      sub: "The fastest way to reach us",
-      href: BRAND.whatsapp,
-      external: true,
-    },
-    {
-      icon: Phone,
-      label: "Call",
-      value: BRAND.phone,
-      sub: "Same number, if you'd rather talk",
-      href: BRAND.phoneHref,
-    },
-    {
-      icon: AtSign,
-      label: "Instagram",
-      value: BRAND.instagramHandle,
-      sub: "This week's plates and specials",
-      href: BRAND.instagram,
-      external: true,
-    },
-  ];
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd(breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact/" },
-        ]))}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(FAQS.contact))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd([
+        { name: "Home", path: "/" }, { name: "Contact", path: "/contact/" },
+      ]))} />
+
       <PageHero
-        index="07"
-        eyebrow="Contact"
-        title={
-          <>
-            Talk to us.
-            <br />
-            We answer ourselves.
-          </>
-        }
-        lead="No call centre and no ticket number. Message us on WhatsApp and you'll be talking to the people who make your food."
+        eyebrow={`Contact • Karapakkam, ${BRAND.city}`}
+        title="We'd love to hear from you."
+        blurb="Questions about our menu, meal plans or delivery? We're just a message away. No call centre — you'll be speaking directly with the team who prepares your food."
       />
 
-      <section className="stage-warm section-sm">
-        <div className="shell">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            {/* --------------------------------------------------- details */}
-            <div>
-              <ul className="scene grid gap-px bg-green/10 sm:grid-cols-2 lg:grid-cols-1 [&>*]:bg-cream-warm">
-                {cards.map((c) => (
-                  <li key={c.label} data-enter3d>
-                    <a
-                      href={c.href}
-                      {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group flex items-center gap-5 p-7 transition-colors duration-400 hover:bg-white"
-                    >
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-green/15 text-green transition-all duration-500 group-hover:border-gold group-hover:bg-gold group-hover:text-green-deep">
-                        <c.icon size={18} />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="eyebrow">{c.label}</span>
-                        <span className="mt-1.5 block font-serif text-[1.25rem] leading-tight text-green">
-                          {c.value}
-                        </span>
-                        <span className="mt-1 block text-[0.78rem] text-muted">{c.sub}</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-10 grid gap-px bg-green/10 sm:grid-cols-2 [&>*]:bg-cream-warm">
-                <div className="p-7">
-                  <MapPin size={17} className="text-gold-deep" />
-                  <p className="eyebrow mt-4">Kitchen</p>
-                  <p className="mt-2.5 text-[0.92rem] leading-relaxed text-green">{BRAND.kitchen}</p>
-                  <div className="mt-4">
-                    <Pending>{TBC.mapPin}</Pending>
-                  </div>
-                </div>
-
-                <div className="p-7">
-                  <Clock size={17} className="text-gold-deep" />
-                  <p className="eyebrow mt-4">Delivery days</p>
-                  <p className="mt-2.5 text-[0.92rem] leading-relaxed text-green">{DELIVERY.days}</p>
-                  <ul className="mt-3.5 space-y-1.5 text-[0.8rem] text-muted">
-                    {DELIVERY.slots.map((s) => (
-                      <li key={s.meal}>
-                        {s.meal} — {s.time}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <p className="mt-10 max-w-md text-[0.82rem] leading-relaxed text-muted">
-                Delivery is free within {DELIVERY.freeRadiusKm} km of the kitchen and ₹
-                {DELIVERY.perExtraKm} for every additional kilometre beyond that. Send us your address and
-                we&rsquo;ll confirm the exact charge before you pay.
+      {/* ------------------------------------------------ contact options */}
+      <section className="border-b border-warmgrey">
+        <div className="shell grid grid-cols-1 gap-6 py-12 lg:grid-cols-3 lg:py-16">
+          <article data-reveal className="flex flex-col justify-between gap-5 rounded-md border border-olive bg-sage p-6">
+            <div className="flex flex-col gap-2">
+              <span className="eyebrow">Primary support &amp; ordering</span>
+              <h2 className="t-headline-sm text-olive">WhatsApp</h2>
+              <p className="t-body text-charcoal">
+                The fastest way to place an order, start a meal plan, or check delivery to your area.
               </p>
             </div>
+            <div className="flex flex-col gap-3 border-t border-warmgrey pt-4">
+              <span className="t-title tabular-nums text-olive">{BRAND.phone}</span>
+              <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                <MessageCircle size={18} aria-hidden="true" />Message on WhatsApp
+              </a>
+            </div>
+          </article>
 
+          <article data-reveal data-reveal-delay="60" className="card flex flex-col justify-between gap-5 p-6">
+            <div className="flex flex-col gap-2">
+              <span className="eyebrow">Direct line</span>
+              <h2 className="t-headline-sm text-charcoal">Phone</h2>
+              <p className="t-body text-subtle">Same number if you would rather call and speak with our team.</p>
+            </div>
+            <div className="flex flex-col gap-3 border-t border-warmgrey pt-4">
+              <span className="t-title tabular-nums text-charcoal">{BRAND.phone}</span>
+              <a href={BRAND.phoneHref} className="btn btn-outline">
+                <Phone size={18} aria-hidden="true" />Call {BRAND.phone}
+              </a>
+            </div>
+          </article>
+
+          <article data-reveal data-reveal-delay="120" className="card flex flex-col justify-between gap-5 p-6">
+            <div className="flex flex-col gap-2">
+              <span className="eyebrow">Social</span>
+              <h2 className="t-headline-sm text-charcoal">Instagram</h2>
+              <p className="t-body text-subtle">This week&rsquo;s plates, seasonal bowls and kitchen updates.</p>
+            </div>
+            <div className="flex flex-col gap-3 border-t border-warmgrey pt-4">
+              <span className="t-title text-charcoal">{BRAND.instagramHandle}</span>
+              <a href={BRAND.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                Follow {BRAND.instagramHandle}
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* -------------------------------------------- business info + form */}
+      <section className="border-b border-warmgrey">
+        <div className="shell grid grid-cols-1 items-start gap-10 py-12 lg:grid-cols-[0.75fr_1fr] lg:py-16">
+          <div className="flex flex-col gap-6">
+            <div data-reveal>
+              <span className="eyebrow">Kitchen &amp; hours</span>
+              <h2 className="mt-1 t-headline text-charcoal">{BRAND.name}</h2>
+              <p className="mt-2 t-body text-charcoal">{BRAND.kitchen}</p>
+            </div>
+
+            <div data-reveal data-reveal-delay="60" className="card flex flex-col gap-4 p-6">
+              <div className="flex flex-col gap-1">
+                <span className="eyebrow">Operating days &amp; delivery windows</span>
+                <p className="t-title text-olive">{DELIVERY.days}</p>
+                {DELIVERY.slots.map((s) => (
+                  <p key={s.meal} className="t-body text-charcoal">{s.meal} — {s.time}</p>
+                ))}
+              </div>
+              <div className="flex flex-col gap-1 border-t border-warmgrey pt-4">
+                <span className="eyebrow">Delivery coverage</span>
+                <p className="t-body text-charcoal">
+                  Free within {DELIVERY.freeRadiusKm} km ({DELIVERY_AREAS.free.join(", ")}).
+                </p>
+                <p className="mt-1 t-body text-subtle">
+                  ₹{DELIVERY.perExtraKm} per additional km beyond {DELIVERY.freeRadiusKm} km, including{" "}
+                  {DELIVERY_AREAS.beyond.join(", ")}.
+                </p>
+              </div>
+              <div className="border-t border-warmgrey pt-4">
+                <span className="eyebrow">Map location</span>
+                <p className="mt-1 t-body text-subtle">
+                  A Google Maps pin will be added once the exact business coordinates are confirmed.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div data-reveal data-reveal-delay="80" className="card p-6 lg:p-8">
+            <div className="mb-6">
+              <span className="eyebrow">Send a message</span>
+              <h2 className="mt-1 t-headline-sm text-olive">Write to us</h2>
+              <p className="mt-1 t-body text-subtle">
+                Fill in your details and we&rsquo;ll prepare your message for sending.
+              </p>
+            </div>
             <ContactForm />
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------- outro */}
-      <section className="stage-deep grain relative overflow-hidden">
-        <div className="shell relative z-10 section-sm text-center">
-          <p data-anim="fade" className="eyebrow eyebrow-light">Salsa Salad</p>
-          <p data-anim="fade-up" className="h2 mx-auto mt-6 max-w-2xl">
-            {BRAND.philosophy}
-          </p>
-          <p data-anim="fade-up" className="lead mx-auto mt-6 max-w-md">
-            We customise it for you and deliver it to your doorstep.
-          </p>
-          <a
-            data-anim="fade-up"
-            href={BRAND.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-gold mt-10"
-          >
-            <MessageCircle size={16} />
-            Order on WhatsApp
-          </a>
+      <section>
+        <div className="shell py-12 lg:py-16">
+          <SectionHead eyebrow="Quick answers" title="Frequently asked questions" className="mb-8" />
+          <div className="max-w-3xl"><Faq items={FAQS.contact} /></div>
         </div>
       </section>
     </>

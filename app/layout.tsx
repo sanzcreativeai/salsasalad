@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/playfair-display";
+import "@fontsource/dm-serif-display/400.css";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
-import Preloader from "@/components/Preloader";
-import ScrollProgress from "@/components/ScrollProgress";
-import PageCurtain from "@/components/PageCurtain";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import { OrderProvider } from "@/components/OrderProvider";
 import { BRAND } from "@/lib/data";
@@ -52,9 +49,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(localBusinessLd())} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(websiteLd())} />
-        <Preloader />
-        <ScrollProgress />
-        <PageCurtain />
         <OrderProvider>
           <Nav />
           <main id="main">{children}</main>

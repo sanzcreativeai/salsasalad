@@ -47,11 +47,11 @@ with sync_playwright() as p:
               return (t.top < n.bottom - 4 && t.bottom > n.top) ? `h1 top ${Math.round(t.top)} under nav bottom ${Math.round(n.bottom)}` : null;
             }""")
             if clash: problems.append(f"{label} {w}px {r}: nav overlaps heading — {clash}")
-        # menu page: sticky filter bar vs the first category heading
+        # menu page: the sticky header must stay pinned and keep its height
         pg.goto(B+"/menu/", wait_until="networkidle"); pg.wait_for_timeout(1200)
         pg.evaluate("window.scrollTo(0,1200)"); pg.wait_for_timeout(900)
         bar = pg.evaluate("""()=>{
-          const b=document.querySelector('.glass-nav.sticky'); if(!b) return 'no sticky bar';
+          const b=document.querySelector('body > header'); if(!b) return 'no sticky header';
           const r=b.getBoundingClientRect();
           return (r.top>=-1 && r.height>20) ? null : `sticky bar misplaced: top ${Math.round(r.top)} h ${Math.round(r.height)}`;
         }""")

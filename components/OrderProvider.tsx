@@ -108,10 +108,10 @@ export function OrderProvider({ children }: { children: ReactNode }) {
         <button
           onClick={open}
           key={flash}
-          className="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 rounded-full bg-green px-5 py-3.5 text-cream shadow-[0_14px_34px_-14px_rgba(17,43,27,0.7)] transition hover:bg-gold hover:text-green-deep sm:bottom-7 sm:left-7"
+          className="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 rounded-full bg-olive px-5 py-3.5 text-white shadow-[0_14px_34px_-14px_rgba(17,43,27,0.7)] transition hover:bg-terracotta hover:text-[color:var(--color-olive-hover)] sm:bottom-7 sm:left-7"
           aria-label={`Review your order, ${count} item${count === 1 ? "" : "s"}`}
         >
-          <span className="grid h-6 w-6 place-items-center rounded-full bg-gold text-[0.7rem] font-bold text-green-deep">
+          <span className="grid h-6 w-6 place-items-center rounded-full bg-terracotta text-[0.7rem] font-bold text-[color:var(--color-olive-hover)]">
             {count}
           </span>
           <span className="text-[0.7rem] font-semibold uppercase tracking-[0.16em]">Review order</span>
@@ -126,22 +126,22 @@ export function OrderProvider({ children }: { children: ReactNode }) {
       >
         <div
           onClick={() => setIsOpen(false)}
-          className={`absolute inset-0 bg-green-deep/55 backdrop-blur-[2px] transition-opacity duration-500 ${isOpen ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 bg-[color:var(--color-olive-hover)]/55 backdrop-blur-[2px] transition-opacity duration-500 ${isOpen ? "opacity-100" : "opacity-0"}`}
         />
         <aside
           role="dialog"
           aria-modal="true"
           aria-label={heading}
-          className={`glass-panel absolute right-0 top-0 flex h-full w-full max-w-[30rem] flex-col transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+          className={`border-l border-warmgrey bg-surface absolute right-0 top-0 flex h-full w-full max-w-[30rem] flex-col transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "translate-x-0" : "translate-x-full"}`}
         >
-          <header className="flex items-center justify-between border-b border-green/10 px-6 py-5">
+          <header className="flex items-center justify-between border-b border-olive/10 px-6 py-5">
             <div>
               <p className="eyebrow">Step 1 of 2</p>
               <h2 className="h3 mt-1">{heading}</h2>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-green/15 text-green transition hover:bg-green hover:text-cream"
+              className="grid h-10 w-10 place-items-center rounded-full border border-olive/15 text-olive transition hover:bg-olive hover:text-white"
               aria-label="Close"
             >
               <X size={17} />
@@ -158,15 +158,15 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                 {lines.map((l) => (
                   <li key={l.key} className="card flex items-start gap-3 p-3.5">
                     <div className="min-w-0 flex-1">
-                      <p className="font-semibold leading-snug text-green">{l.name}</p>
-                      <p className="mt-0.5 text-[0.78rem] text-muted">
+                      <p className="font-semibold leading-snug text-olive">{l.name}</p>
+                      <p className="mt-0.5 text-[0.78rem] text-subtle">
                         {[l.size, l.day].filter(Boolean).join(" · ")}
                         {l.unitPrice != null && <> · {rupees(l.unitPrice)} each</>}
                       </p>
                       <div className="mt-2.5 flex items-center gap-1.5">
                         <button
                           onClick={() => setQty(l.key, l.qty - 1)}
-                          className="grid h-7 w-7 place-items-center rounded border border-green/15 text-green transition hover:bg-green hover:text-cream"
+                          className="grid h-7 w-7 place-items-center rounded border border-olive/15 text-olive transition hover:bg-olive hover:text-white"
                           aria-label={`Fewer ${l.name}`}
                         >
                           <Minus size={12} />
@@ -174,14 +174,14 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                         <span className="w-7 text-center text-sm font-semibold tabular-nums">{l.qty}</span>
                         <button
                           onClick={() => setQty(l.key, l.qty + 1)}
-                          className="grid h-7 w-7 place-items-center rounded border border-green/15 text-green transition hover:bg-green hover:text-cream"
+                          className="grid h-7 w-7 place-items-center rounded border border-olive/15 text-olive transition hover:bg-olive hover:text-white"
                           aria-label={`More ${l.name}`}
                         >
                           <Plus size={12} />
                         </button>
                         <button
                           onClick={() => remove(l.key)}
-                          className="ml-1 grid h-7 w-7 place-items-center rounded text-muted transition hover:text-nonveg"
+                          className="ml-1 grid h-7 w-7 place-items-center rounded text-subtle transition hover:text-nonveg"
                           aria-label={`Remove ${l.name}`}
                         >
                           <Trash2 size={13} />
@@ -189,7 +189,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                       </div>
                     </div>
                     {l.unitPrice != null && (
-                      <span className="numeral text-lg text-green">{rupees(l.unitPrice * l.qty)}</span>
+                      <span className="numeral text-lg text-olive">{rupees(l.unitPrice * l.qty)}</span>
                     )}
                   </li>
                 ))}
@@ -197,13 +197,13 @@ export function OrderProvider({ children }: { children: ReactNode }) {
             )}
 
             {showLines && lines.length > 0 && (
-              <div className="mb-7 flex items-baseline justify-between border-t border-green/12 pt-4">
+              <div className="mb-7 flex items-baseline justify-between border-t border-olive/12 pt-4">
                 <span className="eyebrow">Items total</span>
-                <span className="numeral text-2xl text-green">{rupees(total)}</span>
+                <span className="numeral text-2xl text-olive">{rupees(total)}</span>
               </div>
             )}
             {showLines && lines.length > 0 && !complete && (
-              <p className="-mt-5 mb-6 text-[0.78rem] text-muted">
+              <p className="-mt-5 mb-6 text-[0.78rem] text-subtle">
                 Some items are not priced yet — {BRAND.founder} will confirm those with you.
               </p>
             )}
@@ -218,9 +218,9 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   rows={12}
-                  className="w-full resize-y rounded-sm border border-green/15 bg-white p-4 font-sans text-[0.86rem] leading-relaxed text-ink outline-none transition focus:border-gold"
+                  className="w-full resize-y rounded-sm border border-olive/15 bg-white p-4 font-sans text-[0.86rem] leading-relaxed text-charcoal outline-none transition focus:border-warmgrey"
                 />
-                <p className="mt-2.5 text-[0.78rem] leading-relaxed text-muted">
+                <p className="mt-2.5 text-[0.78rem] leading-relaxed text-subtle">
                   Edit anything above — add your address, change the day. It opens in WhatsApp ready to send.
                   Your order is confirmed once {BRAND.founder} replies.
                 </p>
@@ -228,7 +228,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
             )}
           </div>
 
-          <footer className="border-t border-gold/25 px-6 py-5">
+          <footer className="border-t border-warmgrey px-6 py-5">
             {/* An anchor with no href is not a link — it is an element that
                 looks like one, which both crawlers and screen readers get
                 wrong. With nothing in the order this is a disabled button,
@@ -240,19 +240,19 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}
-                className="btn btn-solid w-full"
+                className="btn btn-primary w-full"
               >
                 Send on WhatsApp
               </a>
             ) : (
-              <button type="button" disabled className="btn btn-solid w-full opacity-40">
+              <button type="button" disabled className="btn btn-primary w-full opacity-40">
                 Send on WhatsApp
               </button>
             )}
             {showLines && lines.length > 0 && (
               <button
                 onClick={clear}
-                className="mt-3 w-full text-[0.74rem] uppercase tracking-[0.16em] text-muted transition hover:text-nonveg"
+                className="mt-3 w-full text-[0.74rem] uppercase tracking-[0.16em] text-subtle transition hover:text-nonveg"
               >
                 Clear order
               </button>

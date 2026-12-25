@@ -1,4 +1,4 @@
-import { BRAND, CATEGORIES, DELIVERY, PLANS, VEG_BOWLS, NONVEG_BOWLS, BREAKFAST, WRAPS, FRUIT_BOWL, planPrice } from "./data";
+import { BRAND, DIETITIAN, CATEGORIES, DELIVERY, PLANS, VEG_BOWLS, NONVEG_BOWLS, BREAKFAST, WRAPS, FRUIT_BOWL, planPrice } from "./data";
 
 /** The live domain. Canonicals, the sitemap and social previews build off it. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://salsasalad.in").replace(/\/$/, "");
@@ -165,7 +165,7 @@ export function menuLd() {
   };
 }
 
-export function faqLd(faq: { q: string; a: string }[]) {
+export function faqLd(faq: readonly { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -231,3 +231,22 @@ export function pageMeta(key: keyof typeof PAGE_SEO) {
 }
 
 export { DELIVERY, CATEGORIES, PLANS };
+
+/**
+ * The dietitian as a Person, linked to the business she advises. Only fields
+ * the client has actually supplied are emitted — no invented credentials.
+ * `knowsAbout` carries her stated areas of focus, which is honest about what
+ * she works on without claiming a qualification we have not seen.
+ */
+export function personLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: DIETITIAN.name,
+    jobTitle: DIETITIAN.title,
+    worksFor: { "@type": "Organization", name: DIETITIAN.practice },
+    knowsAbout: DIETITIAN.focus,
+    sameAs: [DIETITIAN.instagram],
+    affiliation: { "@type": "Restaurant", name: BRAND.name, url: SITE_URL },
+  };
+}

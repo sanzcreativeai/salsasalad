@@ -1,40 +1,26 @@
 import Hero from "@/components/home/Hero";
-import Philosophy from "@/components/home/Philosophy";
+import Pillars from "@/components/home/Pillars";
+import Favourites from "@/components/home/Favourites";
+import ExploreMenu from "@/components/home/ExploreMenu";
+import WhySalsa from "@/components/home/WhySalsa";
 import WeekRail from "@/components/home/WeekRail";
-import Gallery from "@/components/home/Gallery";
-import Categories from "@/components/home/Categories";
-import Nutrition from "@/components/home/Nutrition";
 import PlansTeaser from "@/components/home/PlansTeaser";
-import DeliveryStrip from "@/components/home/DeliveryStrip";
+import FounderStory from "@/components/home/FounderStory";
 import CTABand from "@/components/CTABand";
-import Marquee from "@/components/Marquee";
-import DietitianBar from "@/components/home/DietitianBar";
-import Assemble from "@/components/home/Assemble";
-
-const TICKER = [
-  "Fresh. Bold. Healing.",
-  "Know what is on your plate",
-  "750 mL bowls",
-  "Calories & protein on every item",
-  "Chennai, Monday to Saturday",
-];
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <Philosophy />
-      <div className="stage-cream">
-        <Marquee items={TICKER} />
-      </div>
+      {/* The client's three pillars. Not in the designer's deck — see
+          components/home/Pillars.tsx for how it is built from their parts. */}
+      <Pillars />
+      <Favourites />
+      <ExploreMenu />
+      <WhySalsa />
       <WeekRail />
-      <Assemble />
-      <Gallery />
-      <Categories />
-      <Nutrition />
-      <DietitianBar />
       <PlansTeaser />
-      <DeliveryStrip />
+      <FounderStory />
       <CTABand />
     </>
   );

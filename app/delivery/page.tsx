@@ -1,206 +1,171 @@
 import type { Metadata } from "next";
-import { breadcrumbLd, jsonLd, pageMeta } from "@/lib/seo";
-import Link from "next/link";
-import { MapPin } from "lucide-react";
-import { BRAND, DELIVERY, TBC } from "@/lib/data";
+import { MessageCircle } from "lucide-react";
+import { BRAND, DELIVERY, DELIVERY_AREAS, FAQS } from "@/lib/data";
+import { breadcrumbLd, faqLd, jsonLd, pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
-import DeliveryCalculator from "@/components/DeliveryCalculator";
+import { Faq, SectionHead } from "@/components/Bits";
 import CTABand from "@/components/CTABand";
-import { Pending, SectionHead } from "@/components/Bits";
-import { AREAS } from "@/lib/seo";
 
-export const metadata: Metadata = pageMeta("delivery");
+const meta = pageMeta("delivery");
+export const metadata: Metadata = {
+  title: meta.title, description: meta.description,
+  alternates: meta.alternates, openGraph: meta.openGraph, twitter: meta.twitter,
+};
 
 const STEPS = [
-  {
-    t: "Browse and choose",
-    d: "Pick your items and size on the menu — wraps come in Small or Large, bowls and breakfast are 750 mL — or build a meal plan.",
-    link: { href: "/menu/", label: "Open the menu" },
-  },
-  {
-    t: "Send your order on WhatsApp",
-    d: "Message us the item names, size, quantity and delivery day. If you added items on this site, we write that message for you.",
-    link: { href: BRAND.whatsapp, label: BRAND.phone, external: true },
-  },
-  {
-    t: "Share your delivery address",
-    d: `We deliver Monday to Saturday, free within ${DELIVERY.freeRadiusKm} km of the kitchen and ₹${DELIVERY.perExtraKm} per extra kilometre beyond that.`,
-  },
-  {
-    t: "We confirm, then cook",
-    d: "We confirm your order, delivery time and total, then prepare it fresh. Meal plans are paid in advance.",
-  },
+  ["01", "Explore the menu", "Browse our fresh salad bowls, wraps, breakfast jars, healthy meals or recurring meal plans."],
+  ["02", "Place your order on WhatsApp", `Message ${BRAND.phone} with your meal choices and delivery address. Our team confirms your order when they reply.`],
+  ["03", "Receive your freshly prepared meal", "Your meal is prepared fresh and delivered straight to your doorstep in your chosen delivery window."],
 ];
 
 export default function DeliveryPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd(breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Delivery & How to Order", path: "/delivery/" },
-        ]))}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqLd(FAQS.delivery))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbLd([
+        { name: "Home", path: "/" }, { name: "Delivery", path: "/delivery/" },
+      ]))} />
+
       <PageHero
-        index="05"
-        eyebrow="Delivery & ordering"
-        title={
-          <>
-            No app. No account.
-            <br />
-            Just a message.
-          </>
-        }
-        lead="We cook to order and deliver door to door across Chennai, six days a week. Here is exactly how it works and what it costs."
+        eyebrow="Delivery • Karapakkam & OMR, Chennai"
+        title="Fresh food, delivered to your doorstep."
+        blurb="Your favourite Salsa Salad meals, prepared with care and delivered conveniently."
+        actions={<>
+          <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            <MessageCircle size={18} aria-hidden="true" />Order on WhatsApp
+          </a>
+          <a href="#coverage" className="btn btn-outline">Check delivery areas</a>
+        </>}
+        image="/images/items/grilled-chicken-card.webp"
+        imageAlt="A Salsa Salad bowl packed for doorstep delivery in Chennai"
       />
 
-      {/* ---------------------------------------------------- timings + calc */}
-      <section className="stage-warm section-sm">
-        <div className="shell">
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-            <div className="keyline keyline-inset rounded-[3px] bg-white p-7 sm:p-9">
-              <p className="eyebrow">Delivery timings</p>
-              <h3 className="h3 mt-4">We deliver {DELIVERY.days}.</h3>
+      <section id="coverage" className="border-b border-warmgrey">
+        <div className="shell grid grid-cols-1 items-start gap-10 py-12 lg:grid-cols-[1fr_0.75fr] lg:py-16">
+          <div className="flex flex-col gap-6">
+            <SectionHead
+              eyebrow="Chennai service area"
+              title="Where we deliver"
+              blurb="All orders are freshly prepared in and dispatched from our kitchen in Karapakkam, Chennai."
+            />
 
-              <dl className="mt-9 space-y-6">
-                {DELIVERY.slots.map((s) => (
-                  <div key={s.meal} className="border-b border-green/10 pb-6 last:border-b-0 last:pb-0">
-                    <dt className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-muted">
-                      {s.meal}
-                    </dt>
-                    <dd className="numeral mt-2.5 text-[1.9rem] text-green">{s.time}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="mt-9 border-t border-green/12 pt-7">
-                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-muted">
-                  Order cut-off &amp; payment
-                </p>
-                <div className="mt-3.5">
-                  <Pending>{TBC.cutOff}</Pending>
+            <div data-reveal className="card flex flex-col gap-3 p-6">
+              <div className="flex items-center justify-between gap-4 border-b border-warmgrey pb-3">
+                <div>
+                  <h3 className="t-headline-sm text-olive">Within {DELIVERY.freeRadiusKm} km of Karapakkam</h3>
+                  <p className="t-body text-subtle">Confirmed free-delivery neighbourhoods</p>
                 </div>
+                <span className="tag shrink-0 bg-sage text-olive">Free</span>
               </div>
+              <ul className="grid grid-cols-1 gap-x-6 gap-y-2 pt-1 t-body text-charcoal sm:grid-cols-2">
+                {DELIVERY_AREAS.free.map((a) => <li key={a}>{a}</li>)}
+              </ul>
             </div>
 
-            <DeliveryCalculator />
+            <div data-reveal data-reveal-delay="60" className="card flex flex-col gap-3 p-6">
+              <div className="flex items-center justify-between gap-4 border-b border-warmgrey pb-3">
+                <div>
+                  <h3 className="t-headline-sm text-charcoal">Beyond {DELIVERY.freeRadiusKm} km</h3>
+                  <p className="t-body text-subtle">Further-out neighbourhoods we serve</p>
+                </div>
+                <span className="tag shrink-0 border border-warmgrey bg-cream text-charcoal tabular-nums">
+                  ₹{DELIVERY.perExtraKm} / extra km
+                </span>
+              </div>
+              <p className="t-body text-charcoal">
+                {DELIVERY_AREAS.beyond.join(", ")} and nearby areas. Share your location pin on WhatsApp and our
+                team will confirm availability.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
 
-      {/* ------------------------------------------------------- how to order */}
-      <section className="stage-cream section">
-        <div className="shell">
-          <SectionHead
-            eyebrow="How to order"
-            title="Four steps, start to doorstep."
-            blurb="Your order is confirmed when we reply — not before. That way nothing is cooked or charged by mistake."
-          />
-
-          <ol className="scene mt-16 grid gap-px bg-green/10 lg:grid-cols-4 [&>*]:bg-cream">
-            {STEPS.map((s, i) => (
-              <li key={s.t} data-enter3d className="flex flex-col p-8">
-                <span aria-hidden="true" className="numeral text-[2.6rem] leading-none text-gold-deep/75">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="h3 mt-6">{s.t}</h3>
-                <p className="body mt-3.5 flex-1 text-[0.88rem]">{s.d}</p>
-                {s.link && (
-                  <div className="mt-6">
-                    {"external" in s.link && s.link.external ? (
-                      <a
-                        href={s.link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[0.74rem] uppercase tracking-[0.15em] text-gold-deep underline decoration-gold/40 underline-offset-4 transition hover:text-green"
-                      >
-                        {s.link.label}
-                      </a>
-                    ) : (
-                      <Link
-                        href={s.link.href}
-                        className="text-[0.74rem] uppercase tracking-[0.15em] text-gold-deep underline decoration-gold/40 underline-offset-4 transition hover:text-green"
-                      >
-                        {s.link.label}
-                      </Link>
-                    )}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------ delivery areas */}
-      <section className="stage-warm section-sm">
-        <div className="shell">
-          <SectionHead
-            eyebrow="Where we deliver"
-            title={
-              <>
-                Across OMR and
-                <br />
-                the neighbourhoods around it.
-              </>
-            }
-            blurb={`Our kitchen is in Karapakkam, just off OMR. Everywhere within ${DELIVERY.freeRadiusKm} km of it gets free delivery — and we go further for ₹${DELIVERY.perExtraKm} a kilometre.`}
-          />
-
-          <ul className="scene mt-12 grid gap-px bg-green/10 sm:grid-cols-2 lg:grid-cols-4 [&>*]:bg-cream-warm">
-            {AREAS.map((area, i) => (
-              <li key={area} data-enter3d className="flex items-baseline gap-3 px-6 py-5">
-                <span aria-hidden="true" className="numeral text-[0.68rem] text-gold-deep">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span>
-                  <span className="block font-serif text-[1.1rem] leading-tight text-green">{area}</span>
-                  <span className="mt-1 block text-[0.72rem] text-muted">Chennai · free delivery</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-8 max-w-2xl text-[0.82rem] leading-relaxed text-muted">
-            Further out &mdash; Medavakkam, Pallikaranai, Siruseri, Velachery and beyond &mdash; we still
-            deliver, with ₹{DELIVERY.perExtraKm} added for each kilometre past the first{" "}
-            {DELIVERY.freeRadiusKm}. Send us your address on WhatsApp and we&rsquo;ll confirm the exact
-            charge before you pay.
-          </p>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ kitchen */}
-      <section className="stage-white section-sm">
-        <div className="shell">
-          <div className="grid gap-10 border-t border-green/12 pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            <div>
-              <p className="eyebrow">Our kitchen</p>
-              <h3 className="h2 mt-4">{BRAND.kitchen}</h3>
-              <p className="body mt-6 max-w-md">
-                All distances are measured from here. If you&rsquo;re not sure how far you are, send us your
-                address on WhatsApp and we&rsquo;ll tell you the exact delivery charge before you pay.
+          <div className="flex flex-col gap-6">
+            <div data-reveal className="flex flex-col gap-4 rounded-md border border-olive bg-sage p-6">
+              <span className="eyebrow">Delivery charges</span>
+              <h3 className="t-headline-sm text-olive">Simple, transparent pricing</h3>
+              <div className="flex flex-col gap-3 border-t border-warmgrey pt-4 tabular-nums">
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="t-body text-charcoal">Up to {DELIVERY.freeRadiusKm} km radius</span>
+                  <span className="t-headline-sm text-olive">Free</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="t-body text-charcoal">Every additional km</span>
+                  <span className="t-headline-sm text-olive">₹{DELIVERY.perExtraKm}</span>
+                </div>
+              </div>
+              <p className="border-t border-warmgrey pt-3 t-label-sm text-charcoal">
+                Example: an address 8 km from the kitchen pays for 3 extra kilometres — ₹30.
               </p>
             </div>
 
-            <div className="flex min-h-[15rem] items-center justify-center rounded-[3px] border border-dashed border-gold/45 bg-cream/60 p-10 text-center">
-              <div>
-                <MapPin size={22} className="mx-auto text-gold-deep" />
-                <p className="mt-4 font-serif text-[1.15rem] text-green">Map coming soon</p>
-                <div className="mt-4">
-                  <Pending>{TBC.mapPin}</Pending>
-                </div>
+            <div data-reveal data-reveal-delay="60" className="card flex flex-col gap-3 p-6">
+              <span className="t-title text-charcoal">Kitchen location</span>
+              <p className="t-body text-charcoal">{BRAND.kitchen}</p>
+              <div className="flex flex-col gap-2 rounded border border-dashed border-warmgrey bg-cream p-5">
+                <span className="eyebrow">Map coming soon</span>
+                <p className="t-body text-subtle">
+                  A Google Maps pin will be added once the exact business coordinates are confirmed. Meanwhile,
+                  message us on WhatsApp to share your drop pin directly.
+                </p>
               </div>
+              <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer"
+                className="t-label text-olive underline underline-offset-4">
+                Share your location on WhatsApp
+              </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-warmgrey">
+        <div className="shell py-12 lg:py-16">
+          <SectionHead eyebrow="How it works" title="Ordering in three simple steps" className="mb-10" />
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {STEPS.map(([n, t, b], i) => (
+              <article key={n} data-reveal data-reveal-delay={i * 60} className="card flex flex-col gap-3 p-6">
+                <span className="t-headline tabular-nums text-accent-dark">{n}</span>
+                <h3 className="t-headline-sm text-charcoal">{t}</h3>
+                <p className="t-body text-subtle">{b}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-warmgrey">
+        <div className="shell grid grid-cols-1 items-start gap-10 py-12 lg:grid-cols-[0.7fr_1fr] lg:py-16">
+          <SectionHead
+            eyebrow="Schedule & windows"
+            title="Delivery timings"
+            blurb="We deliver Monday to Saturday in two daily windows. The order cut-off time and payment options are still to be confirmed — please message us ahead of your preferred window."
+          />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div data-reveal className="card flex flex-col gap-2 p-6">
+              <span className="eyebrow">Operating days</span>
+              <h3 className="t-headline-sm text-olive">Mon – Sat</h3>
+              <p className="t-body text-subtle">Kitchen closed on Sundays.</p>
+            </div>
+            {DELIVERY.slots.map((s, i) => (
+              <div key={s.meal} data-reveal data-reveal-delay={(i + 1) * 60} className="card flex flex-col gap-2 p-6">
+                <span className="eyebrow">{s.meal}</span>
+                <h3 className="t-headline-sm tabular-nums text-olive">{s.time}</h3>
+                <p className="t-body text-subtle">Doorstep drop-off.</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-warmgrey">
+        <div className="shell py-12 lg:py-16">
+          <SectionHead eyebrow="FAQ" title="Frequently asked questions" className="mb-8" />
+          <div className="max-w-3xl"><Faq items={FAQS.delivery} /></div>
         </div>
       </section>
 
       <CTABand
-        title="Tell us what you'd like."
-        blurb="Send your items, size, quantity and delivery day. We'll reply with the time and the total."
-        secondary={{ href: "/menu/", label: "Browse the menu" }}
+        title="Ready for something fresh?"
+        body="Send us your order or delivery location on WhatsApp and we will take care of the rest."
       />
     </>
   );

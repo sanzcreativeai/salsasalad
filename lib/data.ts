@@ -12,6 +12,13 @@
 export const BRAND = {
   name: "Salsa Salad",
   tagline: "Fresh. Bold. Healing.",
+  /**
+   * The client's designer proposes "Fresh food. Good mood. Every day." across
+   * all seven pages. Not switched on: a tagline is brand identity and the
+   * brief says not to change business information without the client saying
+   * so. Swap the two lines once Jemima confirms — nothing else needs editing.
+   */
+  taglineProposed: "Fresh food. Good mood. Every day.",
   philosophy: "Know what is on your plate. Eat the right food at the right time.",
   founded: 2024,
   founder: "Jemima",
@@ -95,17 +102,17 @@ export type Category = {
 /* -------------------------------------------------------------------- menu */
 
 export const VEG_BOWLS: MenuItem[] = [
-  { id: "multi-sprouts", name: "Multi-Sprouts Bowl", diet: "veg", day: "Monday", volume: "750 mL", image: "/images/items/multi-sprouts.webp", macros: { kcal: 397, protein: 18 } },
-  { id: "grilled-paneer", name: "Grilled Paneer Bowl", diet: "veg", day: "Tuesday", volume: "750 mL", image: "/images/items/grilled-paneer.webp", macros: { kcal: 548, protein: 26 } },
+  { id: "multi-sprouts", name: "Multi-Sprouts Bowl", diet: "veg", day: "Monday", volume: "750 mL", image: "/images/items/multi-sprouts-card.webp", macros: { kcal: 397, protein: 18 } },
+  { id: "grilled-paneer", name: "Grilled Paneer Bowl", diet: "veg", day: "Tuesday", volume: "750 mL", image: "/images/items/grilled-paneer-card.webp", macros: { kcal: 548, protein: 26 } },
   { id: "protein-xl", name: "Protein XL Bowl", diet: "veg", day: "Wednesday", volume: "750 mL", macros: { kcal: 766, protein: 47 }, surcharge: 30, badge: "High protein" },
   { id: "burrito-veg", name: "Burrito Veg Bowl", diet: "veg", day: "Thursday", volume: "750 mL", macros: { kcal: 404, protein: 18 } },
   { id: "multiveggie", name: "Multiveggie Bowl with Protein", diet: "veg", day: "Friday", volume: "750 mL", macros: { kcal: 516, protein: 24 } },
-  { id: "caesar-veg", name: "Caesar Bowl (veg)", diet: "veg", day: "Saturday", volume: "750 mL", image: "/images/items/caesar-veg.webp", macros: { kcal: 493, protein: 26 } },
+  { id: "caesar-veg", name: "Caesar Bowl (veg)", diet: "veg", day: "Saturday", volume: "750 mL", image: "/images/items/caesar-veg-card.webp", macros: { kcal: 493, protein: 26 } },
 ];
 
 export const NONVEG_BOWLS: MenuItem[] = [
-  { id: "chicken-tikka", name: "Chicken Tikka Bowl", diet: "nonveg", day: "Monday", volume: "750 mL", image: "/images/items/chicken-tikka.webp", macros: { kcal: 400, protein: 42 } },
-  { id: "grilled-chicken", name: "Grilled Chicken Bowl", diet: "nonveg", day: "Tuesday", volume: "750 mL", image: "/images/items/grilled-chicken.webp", macros: { kcal: 473, protein: 49 } },
+  { id: "chicken-tikka", name: "Chicken Tikka Bowl", diet: "nonveg", day: "Monday", volume: "750 mL", image: "/images/items/chicken-tikka-card.webp", macros: { kcal: 400, protein: 42 } },
+  { id: "grilled-chicken", name: "Grilled Chicken Bowl", diet: "nonveg", day: "Tuesday", volume: "750 mL", image: "/images/items/grilled-chicken-card.webp", macros: { kcal: 473, protein: 49 } },
   { id: "mexican-salsa", name: "Mexican Salsa Bowl", diet: "nonveg", day: "Wednesday", volume: "750 mL", macros: { kcal: 532, protein: 52 } },
   { id: "burrito-nonveg", name: "Burrito Non-Veg Bowl", diet: "nonveg", day: "Thursday", volume: "750 mL", macros: { kcal: 524, protein: 56 } },
   { id: "mega-protein", name: "Mega Protein Bowl", diet: "nonveg", day: "Friday", volume: "750 mL", macros: { kcal: 663, protein: 61 }, surcharge: 30, badge: "High protein" },
@@ -114,9 +121,9 @@ export const NONVEG_BOWLS: MenuItem[] = [
 
 export const BREAKFAST: MenuItem[] = [
   { id: "apple-cinnamon", name: "Apple Cinnamon Oats", diet: "veg", day: "Monday", volume: "750 mL", macros: { kcal: 599, protein: 19 }, note: "Oats bowl" },
-  { id: "tiramisu-chia", name: "Tiramisu Chia Oats", diet: "veg", day: "Tuesday", volume: "750 mL", image: "/images/items/tiramisu-chia.webp", macros: { kcal: 550, protein: 26 }, note: "Chia oats" },
+  { id: "tiramisu-chia", name: "Tiramisu Chia Oats", diet: "veg", day: "Tuesday", volume: "750 mL", image: "/images/items/tiramisu-chia-card.webp", macros: { kcal: 550, protein: 26 }, note: "Chia oats" },
   { id: "dark-choc-chia", name: "Dark Chocolate Chia Oats", diet: "veg", day: "Wednesday", volume: "750 mL", macros: { kcal: 626, protein: 25 }, note: "Chia oats" },
-  { id: "muesli", name: "Muesli Oats Bowl", diet: "veg", day: "Thursday", volume: "750 mL", image: "/images/items/muesli.webp", macros: { kcal: 608, protein: 24 }, note: "Oats bowl" },
+  { id: "muesli", name: "Muesli Oats Bowl", diet: "veg", day: "Thursday", volume: "750 mL", image: "/images/items/muesli-card.webp", macros: { kcal: 608, protein: 24 }, note: "Oats bowl" },
   { id: "dry-fruits-chia", name: "Dry Fruits Chia Oats Bowl", diet: "veg", day: "Friday", volume: "750 mL", macros: { kcal: 651, protein: 23 }, note: "Chia oats" },
   { id: "peanuts-fruits", name: "Peanuts Mixed Fruits Oats", diet: "veg", day: "Saturday", volume: "750 mL", macros: { kcal: 660, protein: 24 }, note: "Oats bowl" },
 ];
@@ -131,7 +138,7 @@ export const WRAPS: MenuItem[] = [
   { id: "soya-chops", name: "Soya Chops Wrap", diet: "veg", day: "Tuesday", sizes: [
     { label: "Small", note: "Regular", price: 139, macros: { kcal: 328, protein: 20, carbs: 43, fat: 9 } },
     { label: "Large", note: "1.5× filling", price: 189, macros: { kcal: 495, protein: 30, carbs: 65, fat: 13 } }] },
-  { id: "paneer-tikka", name: "Paneer Tikka Wrap", diet: "veg", day: "Wednesday", sizes: [
+  { id: "paneer-tikka", name: "Paneer Tikka Wrap", diet: "veg", day: "Wednesday", image: "/images/photo-wrap.webp", sizes: [
     { label: "Small", note: "Regular", price: 159, macros: { kcal: 401, protein: 20, carbs: 38, fat: 18 } },
     { label: "Large", note: "1.5× filling", price: 219, macros: { kcal: 611, protein: 31, carbs: 58, fat: 28 } }] },
   { id: "peri-chicken", name: "Peri Peri Chicken Wrap", diet: "nonveg", day: "Thursday", sizes: [
@@ -169,14 +176,99 @@ export const BOOSTERS: { id: string; name: string; day: Day; accent: string }[] 
 export const BOOSTER_PRICE: number | null = null; // awaiting client
 
 export const CATEGORIES: Category[] = [
-  { id: "veg-bowls", title: "Veg Bowls", kicker: "Lunch & dinner", blurb: "Six bowls, one for each day of the week. Built on fibre-rich vegetables and a proper serving of protein.", image: "/images/items/grilled-paneer.webp", items: VEG_BOWLS },
-  { id: "non-veg-bowls", title: "Non-Veg Bowls", kicker: "Lunch & dinner", blurb: "Grilled, roasted and tikka-spiced. Every bowl clears 42 g of protein, and the highest clears 61 g.", image: "/images/items/chicken-tikka.webp", items: NONVEG_BOWLS },
-  { id: "breakfast", title: "Breakfast", kicker: "Before 9 AM", blurb: "Chia oats and oats bowls, soaked overnight and finished in the morning. At your door before the day starts.", image: "/images/items/tiramisu-chia.webp", items: BREAKFAST },
+  { id: "veg-bowls", title: "Veg Bowls", kicker: "Lunch & dinner", blurb: "Six bowls, one for each day of the week. Built on fibre-rich vegetables and a proper serving of protein.", image: "/images/items/multi-sprouts-card.webp", items: VEG_BOWLS },
+  { id: "non-veg-bowls", title: "Non-Veg Bowls", kicker: "Lunch & dinner", blurb: "Grilled, roasted and tikka-spiced. Every bowl clears 42 g of protein, and the highest clears 61 g.", image: "/images/items/grilled-chicken-card.webp", items: NONVEG_BOWLS },
+  { id: "breakfast", title: "Breakfast", kicker: "Before 9 AM", blurb: "Chia oats and oats bowls, soaked overnight and finished in the morning. At your door before the day starts.", image: "/images/items/muesli-card.webp", items: BREAKFAST },
   { id: "wraps", title: "Wraps", kicker: "Small & Large", blurb: "The one thing on the menu you can eat with one hand. Large is the same wrap with 1.5× the filling.", image: "/images/photo-wrap.webp", items: WRAPS },
   { id: "fruit-bowl", title: "Fruit Bowl", kicker: "Any day", blurb: "Seasonal fruit, cut the morning it goes out. No syrup, no dressing, nothing added.", image: "/images/photo-fruit-bowl.webp", items: FRUIT_BOWL },
 ];
 
-/* -------------------------------------------------------------- meal plans */
+/* ------------------------------------------------------------- pillars ---
+ * The three things the brand leads with, supplied by the client (22 Dec) as
+ * their motto. These are the short form; PATHS below carries Jemima's own
+ * longer wording for the Meal Plans page.
+ *
+ * The client's designer's seven-page deck has no section for these, so the
+ * homepage slot for them is ours. They are deliberately set without emoji:
+ * the design system rules out "excessive icons", and 💪🥗⚖️ next to DM Serif
+ * Display reads as a different, cheaper brand.
+ */
+export const PILLARS = [
+  {
+    id: "high-protein",
+    index: "01",
+    name: "High protein",
+    blurb: "To support your daily protein needs.",
+  },
+  {
+    id: "balanced",
+    index: "02",
+    name: "Balanced meals",
+    blurb:
+      "The right mix of protein, fibre and carbs, instead of plates heavy in rice and light on vegetables.",
+  },
+  {
+    id: "weight-loss",
+    index: "03",
+    name: "Weight loss challenge",
+    blurb: "Curated meals with dietitian support.",
+  },
+] as const;
+
+/* ------------------------------------------------------ delivery areas ---
+ * Supplied in the client's designer's Delivery and Contact pages. Named
+ * neighbourhoods are worth more than "across Chennai" both to a reader
+ * checking whether they are covered and to local search.
+ */
+export const DELIVERY_AREAS = {
+  free: [
+    "Karapakkam", "Thoraipakkam", "Perungudi", "Sholinganallur",
+    "Navalur", "Okkiyam Thoraipakkam", "Kandanchavadi", "Semmancheri",
+  ],
+  beyond: ["Medavakkam", "Pallikaranai", "Siruseri", "Velachery"],
+} as const;
+
+/* ------------------------------------------------------------- the FAQs ---
+ * Wording from the designer's pages, checked against DELIVERY, PLANS and
+ * DURATIONS above. Anything the client has not confirmed — the order
+ * cut-off, payment methods — is left as "message us", which is true.
+ */
+export const FAQS = {
+  plans: [
+    { q: "How do the plan days and start dates work?",
+      a: "Plans run Monday to Saturday. A 3-day plan is used within 1 week, 6 days within 2 weeks, 12 days within 4 weeks, and 24 days within 6 weeks. You tell us which days you want." },
+    { q: "Can I mix vegetarian and non-vegetarian meals?",
+      a: "Plan prices are set per diet, but message us on WhatsApp with what you would like and we will work out the right plan and total with you." },
+    { q: "Is delivery included in the plan price?",
+      a: "Yes, delivery is free within 5 km of our Karapakkam kitchen. Beyond that it is ₹10 for every additional kilometre. Breakfast and lunch arrive before 9:00 AM; dinner arrives before 6:00 PM." },
+    { q: "How do I pay for a meal plan?",
+      a: "Meal plans are paid in advance. Nothing is charged online — we confirm your total and share payment details when we reply to your WhatsApp message." },
+  ],
+  delivery: [
+    { q: "Do you deliver to my area?",
+      a: "We deliver from our Karapakkam kitchen across OMR and the surrounding Chennai neighbourhoods. Share your pin on WhatsApp if you would like us to check your exact address." },
+    { q: "How do I place an order?",
+      a: "Pick your meals from the menu or choose a meal plan, then message us on WhatsApp with your selection and delivery address. Your order is confirmed once we reply." },
+    { q: "What are your delivery charges?",
+      a: "Delivery is free within 5 km of our Karapakkam kitchen. Beyond 5 km the charge is ₹10 for every additional kilometre." },
+    { q: "Can I schedule an order?",
+      a: "Yes. Message us ahead of time to schedule your delivery for the morning window (before 9:00 AM) or the evening one (before 6:00 PM), or choose a recurring 3, 6, 12 or 24-day plan." },
+  ],
+  contact: [
+    { q: "What is on the menu?",
+      a: "Fresh 750 mL salad bowls, whole-wheat wraps, overnight and chia oats breakfast jars, and both vegetarian and non-vegetarian meals, Monday to Saturday." },
+    { q: "How do meal plans work?",
+      a: "Choose 1, 3, 6, 12 or 24-day plans for breakfast, lunch, dinner or a combination. Recurring plans are paid in advance and delivered Monday to Saturday." },
+    { q: "Where and when do you deliver?",
+      a: "From Karapakkam across OMR and the surrounding neighbourhoods, Monday to Saturday: breakfast and lunch before 9:00 AM, dinner before 6:00 PM. Free within 5 km, ₹10 per additional kilometre." },
+    { q: "How do I place an order?",
+      a: "Message us on WhatsApp with your meal selection and delivery address. Your order is confirmed once our team replies." },
+    { q: "Where can I see nutrition information?",
+      a: "Calories and protein are listed on every bowl, breakfast and wrap, with carbohydrate and fat shown on wraps as well." },
+  ],
+} as const;
+
+/* -------------------------------------------------------- meal plans */
 
 export const DURATIONS = [1, 3, 6, 12, 24] as const;
 export type Duration = (typeof DURATIONS)[number];

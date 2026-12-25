@@ -1,30 +1,50 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
-import Split from "@/components/Split";
 
+/**
+ * Their page-hero pattern: an uppercase accent eyebrow, a display headline,
+ * a lead paragraph and optional actions, with an optional photograph beside
+ * it. Split two-up when there is an image, full width when there is not —
+ * both shapes appear across their seven pages.
+ */
 export default function PageHero({
-  eyebrow, title, lead, aside, index,
+  eyebrow, title, blurb, actions, image, imageAlt,
 }: {
   eyebrow: string;
-  title: ReactNode;
-  lead?: ReactNode;
-  aside?: ReactNode;
-  index?: string;
+  title: string;
+  blurb?: string;
+  actions?: ReactNode;
+  image?: string;
+  imageAlt?: string;
 }) {
+  const text = (
+    <div data-reveal className="flex max-w-2xl flex-col gap-4">
+      <span className="eyebrow">{eyebrow}</span>
+      <h1 className="t-display">{title}</h1>
+      {blurb && <p className="t-body-lg text-charcoal">{blurb}</p>}
+      {actions && <div className="flex flex-wrap items-center gap-4 pt-2">{actions}</div>}
+    </div>
+  );
+
+  if (!image) {
+    return (
+      <section className="border-b border-warmgrey">
+        <div className="shell py-12 lg:py-16">{text}</div>
+      </section>
+    );
+  }
+
   return (
-    <section className="stage-cream relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
-      <div className="shell">
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-20">
-          <div data-stagger>
-            <div data-anim="fade-up" className="flex items-center gap-4">
-              {index && <span aria-hidden="true" className="numeral text-[0.78rem] text-gold-deep">{index}</span>}
-              <p className="eyebrow">{eyebrow}</p>
-            </div>
-            <h1 data-split className="h1 mt-6"><Split>{title}</Split></h1>
-            <div data-anim="fade-up" className="mt-7 h-px w-16 bg-gold/60" />
-            {lead && <p data-anim="fade-up" className="lead mt-7 max-w-xl">{lead}</p>}
-          </div>
-          {aside && <div data-anim="fade-up" className="lg:pb-2">{aside}</div>}
-        </div>
+    <section className="border-b border-warmgrey">
+      <div className="shell grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
+        {text}
+        <figure data-reveal data-reveal-delay="80" className="overflow-hidden rounded-md border border-warmgrey bg-surface">
+          <Image
+            src={image} alt={imageAlt ?? ""} width={900} height={675} priority
+            sizes="(min-width: 1024px) 576px, 100vw"
+            className="h-[280px] w-full object-cover sm:h-[360px] lg:h-[420px]"
+          />
+        </figure>
       </div>
     </section>
   );

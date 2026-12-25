@@ -1,40 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { MessageCircle } from "lucide-react";
-import { BRAND } from "@/lib/data";
+import { ShoppingBag } from "lucide-react";
+import { rupees } from "@/lib/data";
+import { useOrder } from "@/components/OrderProvider";
+import { linesTotal } from "@/lib/whatsapp";
 
 /**
- * Always-available ordering. Sits bottom-right so it never collides with the
- * order-review button, which lives bottom-left. Appears once the hero is past.
+ * The designer's floating order summary bar. It replaces the old generic
+ * "Order now" button: once something is in the order it has to show what is
+ * in it, otherwise the only way to check a total is to open the drawer.
+ *
+ * Empty, it is still the way to start an order, so it stays visible — but it
+ * says so plainly rather than showing "₹0".
  */
 export default function FloatingWhatsApp() {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 420);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const { lines, count, open } = useOrder();
+  const { total } = linesTotal(lines);
 
   return (
-    <a
-      href={BRAND.whatsapp}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`Order on WhatsApp, ${BRAND.phone}`}
-      className={`group fixed bottom-5 right-5 z-40 flex items-center gap-0 overflow-hidden rounded-full bg-green py-4 pl-4 pr-4 text-cream shadow-[0_16px_40px_-14px_rgba(17,43,27,0.75)] transition-all duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:gap-2.5 hover:bg-gold hover:pr-6 hover:text-green-deep sm:bottom-7 sm:right-7 ${
-        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-5 opacity-0"
-      }`}
-    >
-      <span className="relative flex h-5 w-5 shrink-0 items-center justify-center">
-        <MessageCircle size={19} />
-        <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-gold-light transition-colors group-hover:bg-green" />
-      </span>
-      <span className="max-w-0 whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.15em] opacity-0 transition-all duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:max-w-[9rem] group-hover:opacity-100">
-        Order now
-      </span>
-    </a>
+    <div className="fixed bottom-5 right-5 z-40">
+      <button
+        type="button"
+        onClick={open}
+        className="inline-flex min-h-[52px] items-center gap-4 rounded-md bg-olive px-5 py-3 text-white shadow-[0_4px_12px_rgb(49_74_56_/_0.18)] transition-colors duration-150 ease-out hover:bg-[color:var(--color-olive-hover)]"
+      >
+        <ShoppingBag size={20} aria-hidden="true" />
+        {count === 0 ? (
+          <span className="t-label">Start your order</span>
+        ) : (
+          <span className="text-left">
+            <span className="block t-label-sm leading-tight text-sage">
+              Your order • {count} {count === 1 ? "item" : "items"}
+            </span>
+            <span className="block t-title leading-tight tabular-nums text-white">{rupees(total)}</span>
+          </span>
+        )}
+        <span className="t-label-sm underline underline-offset-4">Review</span>
+      </button>
+    </div>
   );
 }

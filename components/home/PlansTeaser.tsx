@@ -1,89 +1,62 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { DURATION_META, PLANS, perDay, planPrice, rupees } from "@/lib/data";
-import { SectionHead } from "@/components/Bits";
-import FloatingDishes from "@/components/FloatingDishes";
+import { perDay, planPrice, rupees } from "@/lib/data";
 
-const FEATURED = [
-  { id: "breakfast" as const, diet: "veg" as const, label: "Breakfast only", note: "Oats or chia oats, before 9 AM" },
-  { id: "ld" as const, diet: "veg" as const, label: "Lunch + Dinner", note: "Two bowls a day, vegetarian" },
-  { id: "bld" as const, diet: "veg" as const, label: "All three meals", note: "Breakfast, lunch and dinner, vegetarian" },
-];
+/** The three 12-day plans their homepage shows, priced from PLANS. */
+const SHOWN = [
+  { id: "breakfast", eyebrow: "1 meal a day • 12 days", title: "Breakfast only",
+    blurb: "Oats or chia oats, delivered before 9 AM. Vegetarian.", popular: false },
+  { id: "ld", eyebrow: "2 meals a day • 12 days", title: "Lunch + Dinner",
+    blurb: "Two 750 mL bowls a day, vegetarian.", popular: true },
+  { id: "bld", eyebrow: "3 meals a day • 12 days", title: "All three meals",
+    blurb: "Breakfast, lunch and dinner, vegetarian.", popular: false },
+] as const;
 
 export default function PlansTeaser() {
   return (
-    <section className="stage-cream field section relative overflow-hidden">
-      <FloatingDishes set="plans" />
-      <div className="shell relative z-10">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHead
-            eyebrow="Meal plans"
-            title={
-              <>
-                Decide once.
-                <br />
-                Eat well all month.
-              </>
-            }
-            blurb="Pick your meals and your days, pay in advance, and we take it from there. Every plan includes door-to-door delivery."
-          />
-          <Link href="/plans/" className="group inline-flex shrink-0 items-center gap-2 text-[0.74rem] uppercase tracking-[0.18em] text-gold-deep">
-            Build your plan
-            <ArrowUpRight size={14} className="transition-transform duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+    <section className="border-b border-warmgrey">
+      <div className="shell py-12 lg:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div data-reveal>
+            <h2 className="t-headline text-charcoal">Make healthy eating part of your routine.</h2>
+            <p className="t-body mt-2 max-w-2xl text-subtle">
+              12-day plans valid for 4 weeks, with door-to-door delivery included. Non-veg and custom durations available.
+            </p>
+          </div>
+          <Link href="/plans/" className="btn btn-primary">Explore meal plans</Link>
         </div>
 
-        <div className="scene mt-14 grid gap-4 md:grid-cols-3 md:gap-5">
-          {FEATURED.map((f, i) => {
-            const plan = PLANS.find((p) => p.id === f.id)!;
-            const price = planPrice(f.id, f.diet, 12);
-            const day = perDay(f.id, f.diet, 12);
-            const popular = i === 1;
-
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {SHOWN.map((p, i) => {
+            const total = planPrice(p.id, "veg", 12);
             return (
-              <Link
-                key={f.id}
-                href="/plans/"
-                data-enter3d
-                data-tilt
-                className={`tilt card card-hover group relative flex flex-col rounded-[3px] p-7 sm:p-8 ${
-                  popular ? "border-gold/50 bg-cream-warm" : ""
+              <article
+                key={p.id}
+                data-reveal
+                data-reveal-delay={i * 60}
+                className={`flex flex-col justify-between gap-5 rounded-md p-6 ${
+                  p.popular ? "border border-olive bg-sage" : "card"
                 }`}
               >
-                {popular && (
-                  <span className="chip absolute -top-3 left-7">{DURATION_META[12].badge}</span>
-                )}
-
-                <p className="eyebrow">{DURATION_META[12].label} plan</p>
-                <h3 className="h3 mt-4">{f.label}</h3>
-                <p className="body mt-2.5 text-[0.86rem]">{f.note}</p>
-
-                <div className="mt-auto pt-9">
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="numeral text-[2.6rem] text-green">{rupees(price)}</span>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`t-label-sm uppercase ${p.popular ? "text-olive" : "text-subtle"}`}>
+                      {p.eyebrow}
+                    </span>
+                    {p.popular && <span className="tag bg-terracotta text-charcoal">Popular</span>}
                   </div>
-                  <p className="mt-2 text-[0.78rem] text-muted">
-                    about {rupees(Math.round(day))} a day · {DURATION_META[12].validity.toLowerCase()}
-                  </p>
+                  <h3 className={`mt-1 t-headline-sm ${p.popular ? "text-olive" : "text-charcoal"}`}>{p.title}</h3>
+                  <p className={`t-body mt-2 ${p.popular ? "text-charcoal" : "text-subtle"}`}>{p.blurb}</p>
                 </div>
-
-                <div className="mt-7 flex items-center justify-between border-t border-green/10 pt-5">
-                  <span className="text-[0.7rem] uppercase tracking-[0.17em] text-muted">
-                    {plan.meals.join(" · ")}
-                  </span>
-                  <span className="grid h-9 w-9 place-items-center rounded-full border border-green/15 text-green transition-all duration-500 group-hover:border-gold group-hover:bg-gold group-hover:text-green-deep">
-                    <ArrowUpRight size={15} />
+                <div className="border-t border-warmgrey pt-4 tabular-nums">
+                  <span className="block t-headline-sm text-olive">{rupees(total)}</span>
+                  <span className={`t-label-sm ${p.popular ? "text-charcoal" : "text-subtle"}`}>
+                    About {rupees(Math.round(perDay(p.id, "veg", 12)))} a day • Use within 4 weeks
                   </span>
                 </div>
-              </Link>
+              </article>
             );
           })}
         </div>
-
-        <p data-anim="fade-up" className="mt-8 max-w-3xl text-[0.8rem] leading-relaxed text-muted">
-          Non-vegetarian plans and 1, 3, 6 and 24-day durations are all on the plans page. Protein XL and
-          Mega Protein bowls are ₹30 extra per bowl. Booster drinks can be added to any plan.
-        </p>
       </div>
     </section>
   );

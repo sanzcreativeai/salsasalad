@@ -26,7 +26,7 @@ for day, name, kcal, prot in row.findall(brief):
 # The brief's wrap names wrap across PDF lines, so verify by the numeric row instead:
 # every wrap's own numbers from data.ts must appear as a contiguous row in the brief.
 wraps = re.findall(
-    r'name: "([A-Za-z ]+Wrap)", diet: "(\w+)", day: "([\w ]+)", sizes: \[\s*'
+    r'name: "([A-Za-z ]+Wrap)", diet: "(\w+)", day: "([\w ]+)", (?:image: "[^"]*", )?sizes: \[\s*'
     r'\{ label: "Small", note: "[^"]*", price: (\d+), macros: \{ kcal: (\d+), protein: (\d+), carbs: (\d+), fat: (\d+) \} \},\s*'
     r'\{ label: "Large", note: "[^"]*", price: (\d+), macros: \{ kcal: (\d+), protein: (\d+), carbs: (\d+), fat: (\d+) \} \}', src)
 if len(wraps) != 9:

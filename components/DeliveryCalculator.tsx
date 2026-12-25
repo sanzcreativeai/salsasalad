@@ -16,10 +16,10 @@ export default function DeliveryCalculator() {
 
       <div className="mt-8">
         <label htmlFor="km" className="flex items-baseline justify-between gap-4">
-          <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-muted">
+          <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-subtle">
             Distance
           </span>
-          <span className="numeral text-[1.5rem] text-green">
+          <span className="numeral text-[1.5rem] text-olive">
             {km}
             <span className="text-[0.5em] font-semibold"> km</span>
           </span>
@@ -37,18 +37,18 @@ export default function DeliveryCalculator() {
           aria-describedby="km-result"
         />
 
-        <div className="mt-1.5 flex justify-between text-[0.66rem] text-muted">
+        <div className="mt-1.5 flex justify-between text-[0.66rem] text-subtle">
           <span>1 km</span>
           <span>{DELIVERY.freeRadiusKm} km — free up to here</span>
           <span>25 km</span>
         </div>
       </div>
 
-      <div id="km-result" aria-live="polite" className="mt-9 border-t border-green/12 pt-7">
-        <span className="numeral block text-[3rem] leading-none text-green">
+      <div id="km-result" aria-live="polite" className="mt-9 border-t border-olive/12 pt-7">
+        <span className="numeral block text-[3rem] leading-none text-olive">
           {free ? "Free" : rupees(charge)}
         </span>
-        <p className="mt-4 max-w-sm text-[0.86rem] leading-relaxed text-muted">
+        <p className="mt-4 max-w-sm text-[0.86rem] leading-relaxed text-subtle">
           {free ? (
             <>
               You&rsquo;re within {DELIVERY.freeRadiusKm} km of our kitchen, so delivery is included in the
@@ -63,7 +63,7 @@ export default function DeliveryCalculator() {
         </p>
       </div>
 
-      <p className="mt-7 text-[0.74rem] leading-relaxed text-muted">
+      <p className="mt-7 text-[0.74rem] leading-relaxed text-subtle">
         An estimate based on the distance you choose. We&rsquo;ll confirm the exact charge for your address
         when you message us.
       </p>

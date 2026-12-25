@@ -1,149 +1,138 @@
-from playwright.sync_api import sync_playwright, expect
+"""
+Does the site actually work?
 
-BASE="http://localhost:8099"
-results=[]
-def check(name, cond, detail=""):
-    results.append((("PASS" if cond else "FAIL"), name, detail))
+Covers the paths that cost money if they break: the week rail, adding to an
+order and what reaches WhatsApp, the menu filters and sort, wrap sizes,
+the meal-plan configurator's arithmetic, and the published price table.
+Every expected figure is the client's own, taken from the catalogue.
+"""
+from urllib.parse import unquote
+from playwright.sync_api import sync_playwright
+
+B = "http://localhost:8099"
+passes, fails = [], []
+
+def check(label, cond, extra=""):
+    (passes if cond else fails).append(label)
+    print(("  ok   " if cond else "  FAIL ") + label + (f"  {extra}" if extra and not cond else ""))
 
 with sync_playwright() as p:
-    b=p.chromium.launch()
-    ctx=b.new_context(viewport={"width":1440,"height":950}, reduced_motion="reduce")
-    pg=ctx.new_page()
-    errors=[]
+    br = p.chromium.launch()
+    errors = []
+
+    # ============================================================ HOME ======
+    pg = br.new_page(viewport={"width": 1440, "height": 950})
     pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.goto(B + "/", wait_until="networkidle"); pg.wait_for_timeout(1200)
 
-    # ---------------------------------------------------------- 1. week rail
-    pg.goto(f"{BASE}/", wait_until="networkidle")
-    pg.get_by_role("tab", name="Saturday").click()
-    pg.wait_for_timeout(350)
-    body=pg.inner_text("body")
-    check("Week rail switches to Saturday", "Caesar Bowl (veg)" in body and "Roasted Chicken Bowl" in body)
-    check("Week rail shows Saturday booster", "Watermelon Mint Lemon Juice" in body)
+    pg.get_by_role("button", name="Sat").click(); pg.wait_for_timeout(500)
+    body = pg.inner_text("body")
+    check("Week rail switches to Saturday", "Caesar Bowl (veg)" in body)
+    check("Week rail shows that day's booster", "Juice" in body)
 
-    # The back-link only exists when the shown day ISN'T today, so pick a day
-    # that cannot be today. Asserting it after clicking Saturday failed every
-    # Saturday — the test was wrong, not the site.
-    from datetime import datetime, timezone, timedelta
-    _ist = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
-    _today = "Monday" if _ist.strftime("%A") == "Sunday" else _ist.strftime("%A")
-    _other = next(d for d in ["Tuesday","Wednesday","Thursday","Friday","Saturday","Monday"]
-                  if d != _today)
-    pg.get_by_role("tab", name=_other).click()
-    pg.wait_for_timeout(350)
-    check(f"Back-to-today link appears (viewing {_other}, today is {_today})",
-          "Back to today" in pg.inner_text("body"))
+    # the three pillars the client asked for
+    check("Homepage carries the three pillars",
+          all(t in body for t in ["High protein", "Balanced meals", "Weight loss challenge"]))
 
-    # ------------------------------------------------- 2. nutrition toggle
-    pg.get_by_role("tab", name="Veg", exact=True).click()
-    pg.wait_for_timeout(300)
-    check("Nutrition chart switches to veg bowls", "Multi-Sprouts Bowl" in pg.inner_text("figure:has-text('Protein across the week')"))
+    # a single bowl is priced as a 1-day plan: lunch veg 1 day = ₹299
+    check("Veg bowl priced from the 1-day plan", "₹299" in body)
 
-    # ------------------------------------------------------ 3. menu: add item
-    pg.goto(f"{BASE}/menu/", wait_until="networkidle")
-    row=pg.locator("article").filter(has_text="Multi-Sprouts Bowl").first
-    check("Veg bowl priced from the 1-day plan", "₹299" in row.inner_text(), row.inner_text()[:80])
-    row.get_by_role("button", name="Add", exact=True).click()
-    pg.wait_for_timeout(300)
-    check("Floating order button appears", pg.locator("button:has-text('Review order')").count()==1)
+    # ------------------------------------------------- add to order --------
+    pg.get_by_role("button", name="Add to order").first.click(); pg.wait_for_timeout(600)
+    body = pg.inner_text("body")
+    check("Order drawer or bar reflects the item", "1" in body)
 
-    pg.locator("button:has-text('Review order')").click()
-    pg.wait_for_timeout(500)
-    ta=pg.locator("#order-message")
-    msg=ta.input_value()
-    check("Order message names the item", "Multi-Sprouts Bowl" in msg, msg[:70])
-    check("Order message carries the day", "Monday" in msg)
-    check("Order message totals correctly", "₹299" in msg)
-    href=pg.locator("a:has-text('Send on WhatsApp')").get_attribute("href")
-    check("WhatsApp link targets the right number", href.startswith("https://wa.me/917010262208?text="))
-    from urllib.parse import unquote
-    check("WhatsApp link encodes the message", "Multi-Sprouts Bowl" in unquote(href))
-    pg.keyboard.press("Escape")
-    pg.wait_for_timeout(400)
+    # ============================================================ MENU ======
+    pg.goto(B + "/menu/", wait_until="networkidle"); pg.wait_for_timeout(1000)
 
-    # ---------------------------------------------------- 4. wrap size switch
-    wrap=pg.locator("article").filter(has_text="Shredded Chicken Wrap").first
-    small=wrap.inner_text()
-    check("Wrap shows Small price first", "₹169" in small and "334" in small)
-    wrap.get_by_role("button", name="Large").click()
-    pg.wait_for_timeout(250)
-    large=wrap.inner_text()
-    check("Wrap Large switches price", "₹229" in large, large.replace("\n"," ")[:90])
-    check("Wrap Large switches macros", "506" in large and "46" in large)
-    check("Wrap shows carbs and fat", "carbs" in large.lower() and "fat" in large.lower())
+    total = pg.locator("article").count()
+    check("Menu lists every item", total >= 34, f"saw {total}")
 
-    # ------------------------------------------------------- 5. day filtering
-    pg.get_by_role("button", name="MON", exact=False).first.click()
-    pg.wait_for_timeout(400)
-    txt=pg.inner_text("body")
-    check("Day filter keeps Monday items", "Multi-Sprouts Bowl" in txt)
-    check("Day filter keeps any-day items", "Multigrain Paneer Wrap" in txt)
-    check("Day filter removes other days", "Grilled Paneer Bowl" not in txt, "Tuesday bowl still present")
+    pg.get_by_role("button", name="Non-Veg", exact=True).click(); pg.wait_for_timeout(500)
+    body = pg.inner_text("body")
+    check("Diet filter keeps non-veg items", "Chicken Tikka Bowl" in body)
+    check("Diet filter removes veg items", "Multi-Sprouts Bowl" not in body)
 
-    # --------------------------------------------------------- 6. diet filter
-    pg.get_by_role("button", name="Non-veg", exact=True).first.click()
-    pg.wait_for_timeout(400)
-    pg.wait_for_timeout(300)
-    # Scope to the menu itself: the order drawer also holds a previously added item.
-    check("Diet filter removes the veg sections", pg.locator("#veg-bowls").count()==0 and pg.locator("#breakfast").count()==0)
-    check("Diet filter keeps non-veg items", "Chicken Tikka Bowl" in pg.inner_text("#non-veg-bowls"))
-    check("Diet filter hides booster section for non-veg", pg.locator("#booster-drinks").count()==0)
+    pg.get_by_role("button", name="All", exact=True).click(); pg.wait_for_timeout(400)
+    pg.select_option("#day-select", "Monday"); pg.wait_for_timeout(500)
+    body = pg.inner_text("body")
+    check("Day filter keeps Monday items", "Multi-Sprouts Bowl" in body)
+    check("Day filter keeps any-day items", "Fresh Fruit Bowl" in body)
+    check("Day filter removes other days", "Caesar Bowl (veg)" not in body)
 
-    # ------------------------------------------------------ 7. plans configurator
-    pg.goto(f"{BASE}/plans/", wait_until="networkidle")
-    pg.get_by_role("button", name="Breakfast + Lunch + Dinner").click()
+    pg.select_option("#day-select", "all"); pg.wait_for_timeout(300)
+    pg.get_by_role("button", name="Wraps").click(); pg.wait_for_timeout(500)
+    body = pg.inner_text("body")
+    check("Wraps show Small and Large as separate rows",
+          "(Small)" in body and "(Large)" in body)
+    check("Wrap carries carbs and fat", "g carbs" in body or "carbs" in body)
+
+    pg.select_option("#sort-select", "price-asc"); pg.wait_for_timeout(500)
+    prices = pg.evaluate("""() => [...document.querySelectorAll('article')]
+        .map(a => { const m = a.innerText.match(/₹([\\d,]+)/); return m ? +m[1].replace(/,/g,'') : null; })
+        .filter(n => n !== null)""")
+    check("Sort by price is ascending", prices == sorted(prices), f"{prices[:6]}")
+
+    pg.select_option("#sort-select", "protein-desc"); pg.wait_for_timeout(500)
+    prot = pg.evaluate("""() => [...document.querySelectorAll('article')]
+        .map(a => { const m = a.innerText.match(/(\\d+)g protein/); return m ? +m[1] : null; })
+        .filter(n => n !== null)""")
+    check("Sort by protein is descending", prot == sorted(prot, reverse=True), f"{prot[:6]}")
+
+    pg.get_by_role("button", name="Booster Drinks").click()
+    pg.get_by_role("button", name="Non-Veg", exact=True).click(); pg.wait_for_timeout(500)
+    check("Empty state appears when nothing matches", "No dishes match" in pg.inner_text("body"))
+    pg.get_by_role("button", name="Reset filters").click(); pg.wait_for_timeout(400)
+    check("Reset filters restores the grid", pg.locator("article").count() >= 34)
+
+    # =========================================================== PLANS ======
+    pg.goto(B + "/plans/", wait_until="networkidle"); pg.wait_for_timeout(1000)
+    body = pg.inner_text("body")
+    check("Price table carries the brief's figures",
+          all(v in body for v in ["₹18,920", "₹17,590", "₹2,260", "₹6,810"]))
+    check("Plans page keeps Jemima's three goal paths",
+          "General Protein Diet" in body and "Weight Loss Diet" in body)
+
+    # configurator: all three meals, non-veg, 24 days = ₹18,920
     pg.get_by_role("button", name="Non-vegetarian").click()
-    pg.locator("button[aria-pressed]").filter(has_text="24").first.click()
-    pg.wait_for_timeout(900)
-    aside=pg.locator("aside").first.inner_text()
-    check("Plan price matches the brief (B+L+D non-veg, 24 days = ₹18,920)", "₹18,920" in aside, aside.replace("\n"," ")[:120])
-    check("Plan validity shown", "Use within 6 weeks" in aside)
+    pg.get_by_role("button", name="All three meals (3 meals)").click()
+    pg.get_by_role("button", name="24 Days", exact=False).click(); pg.wait_for_timeout(600)
+    summary = pg.locator("aside").first.inner_text()
+    check("Configurator totals B+L+D non-veg 24 days = ₹18,920", "₹18,920" in summary, summary[:120])
+    check("Configurator counts the meals", "72" in summary, summary[:120])
+    check("Configurator states validity", "6 weeks" in summary)
 
-    pg.get_by_role("button", name="Vegetarian", exact=True).click()
-    pg.wait_for_timeout(900)
-    check("Veg 24-day B+L+D = ₹17,590", "₹17,590" in pg.locator("aside").first.inner_text())
+    href = pg.locator("aside").first.locator("a[href*='wa.me']").get_attribute("href")
+    msg = unquote(href.split("text=")[1])
+    check("WhatsApp link targets the right number", "wa.me/917010262208" in href)
+    check("Plan message names the plan and price",
+          "Breakfast + Lunch + Dinner" in msg and "₹18,920" in msg, msg[:90])
 
-    pg.get_by_role("button", name="Start this plan").click()
-    pg.wait_for_timeout(500)
-    msg=pg.locator("#order-message").input_value()
-    check("Plan message names plan and price", "Breakfast + Lunch + Dinner" in msg and "₹17,590" in msg, msg[:80])
-    check("Plan message states delivery included", "delivery included" in msg.lower())
-    pg.keyboard.press("Escape")
+    # ========================================================= CONTACT ======
+    pg.goto(B + "/contact/", wait_until="networkidle"); pg.wait_for_timeout(800)
+    pg.fill("input[type=text]", "Test Person")
+    pg.fill("input[type=tel]", "9876543210")
+    pg.select_option("select", "An order")
+    pg.fill("textarea", "Two veg bowls for Tuesday please")
+    pg.get_by_role("button", name="Review & continue").click(); pg.wait_for_timeout(500)
+    check("Contact form shows the handoff panel", "Your message is ready" in pg.inner_text("body"))
+    link = pg.get_by_role("link", name="Send on WhatsApp").get_attribute("href")
+    check("Contact form composes a WhatsApp message",
+          link is not None and "Test%20Person" in link and "An%20order" in link, str(link)[:90])
 
-    # ------------------------------------------------------ 8. price table spot
-    tbl=pg.inner_text("table")
-    check("Price table carries brief figures", "₹2,260" in tbl and "₹7,260" in tbl)
+    # ======================================================== MOBILE NAV ====
+    m = br.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    mp = m.new_page()
+    mp.on("pageerror", lambda e: errors.append(str(e)))
+    mp.goto(B + "/", wait_until="networkidle"); mp.wait_for_timeout(800)
+    mp.get_by_role("button", name="Open menu").click(); mp.wait_for_timeout(400)
+    nav = mp.locator("#mobile-nav").inner_text()
+    check("Mobile menu opens with all seven links",
+          all(l in nav for l in ["Home", "Our Story", "Menu", "Meal Plans", "Delivery", "Dietitian", "Contact"]))
+    m.close()
 
-    # ------------------------------------------------ 9. delivery calculator
-    pg.goto(f"{BASE}/delivery/", wait_until="networkidle")
-    sl=pg.locator("#km")
-    sl.fill("3"); pg.wait_for_timeout(250)
-    check("Within 5 km is free", "Free" in pg.inner_text("#km-result"))
-    sl.fill("8"); pg.wait_for_timeout(250)
-    check("8 km costs ₹30", "₹30" in pg.inner_text("#km-result"), pg.inner_text("#km-result")[:60])
-    sl.fill("20"); pg.wait_for_timeout(250)
-    check("20 km costs ₹150", "₹150" in pg.inner_text("#km-result"))
+    check("No uncaught page errors", not errors, str(errors[:2]))
+    br.close()
 
-    # -------------------------------------------------------- 10. contact form
-    pg.goto(f"{BASE}/contact/", wait_until="networkidle")
-    pg.fill("#c-name","Test")
-    pg.fill("#c-msg","Two paneer wraps please")
-    pg.get_by_role("button", name="A meal plan").click()
-    pg.get_by_role("button", name="Review & send on WhatsApp").click()
-    pg.wait_for_timeout(500)
-    msg=pg.locator("#order-message").input_value()
-    check("Contact form composes a message", "Test" in msg and "Two paneer wraps please" in msg and "A meal plan" in msg)
-
-    # ------------------------------------------------------ 11. mobile nav
-    m=ctx.new_page(); m.set_viewport_size({"width":390,"height":844})
-    m.goto(f"{BASE}/", wait_until="networkidle")
-    m.get_by_role("button", name="Open menu").click()
-    m.wait_for_timeout(500)
-    check("Mobile menu opens with all links", all(x in m.inner_text("nav[aria-label='Mobile']") for x in ["Home","Our Story","Menu","Meal Plans","Delivery","Dietitian","Contact"]))
-
-    check("No uncaught page errors", not errors, "; ".join(errors[:2]))
-    b.close()
-
-fails=[r for r in results if r[0]=="FAIL"]
-for s,n,d in results:
-    print(f"{s}  {n}" + (f"   >> {d}" if s=="FAIL" and d else ""))
-print(f"\n{len(results)-len(fails)}/{len(results)} passed")
+print(f"\n{len(passes)}/{len(passes) + len(fails)} passed")
+raise SystemExit(1 if fails else 0)

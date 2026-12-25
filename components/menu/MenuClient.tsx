@@ -1,279 +1,161 @@
 "use client";
 
-import Image from "next/image";
 import { useMemo, useState } from "react";
-import { BOOSTERS, BOOSTER_PRICE, CATEGORIES, CATEGORY_PHOTOS, DAYS, DAY_SHORT, kitchenToday, type Diet } from "@/lib/data";
-import { Mark, Pending } from "@/components/Bits";
-import ItemRow from "./ItemRow";
+import { rupees } from "@/lib/data";
+import { MENU_ROWS, MENU_TABS, SORTS, sortRows } from "@/lib/menu";
+import { DietTag, DishPhoto } from "@/components/Bits";
 import { useOrder } from "@/components/OrderProvider";
 
-type DietFilter = Diet | "all";
-type DayFilter = string; // "all" | a weekday
-
-const NAV = [
-  ...CATEGORIES.map((c) => ({ id: c.id, title: c.title })),
-  { id: "booster-drinks", title: "Booster Drinks" },
-];
+const DAYS_ALL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export default function MenuClient() {
-  const [diet, setDiet] = useState<DietFilter>("all");
-  const [day, setDay] = useState<DayFilter>("all");
+  const [category, setCategory] = useState("all");
+  const [diet, setDiet] = useState<"all" | "veg" | "nonveg">("all");
+  const [day, setDay] = useState("all");
+  const [sort, setSort] = useState("default");
   const { add } = useOrder();
 
-  const sections = useMemo(
-    () =>
-      CATEGORIES.map((c) => ({
-        ...c,
-        items: c.items.filter(
-          (i) =>
-            (diet === "all" || i.diet === diet) &&
-            (day === "all" || i.day === day || i.day === "Any day"),
-        ),
-      })),
-    [diet, day],
-  );
+  const rows = useMemo(() => {
+    const filtered = MENU_ROWS.filter((r) => {
+      if (category !== "all" && r.categoryId !== category) return false;
+      if (diet !== "all" && r.diet !== diet) return false;
+      if (day !== "all" && r.day !== day && r.day !== "Any day") return false;
+      return true;
+    });
+    return sortRows(filtered, sort);
+  }, [category, diet, day, sort]);
 
-  const boosters = useMemo(
-    () => BOOSTERS.filter((b) => day === "all" || b.day === day),
-    [day],
-  );
-
-  const shown = sections.reduce((n, s) => n + s.items.length, 0) + (diet === "nonveg" ? 0 : boosters.length);
-  const filtered = diet !== "all" || day !== "all";
+  const reset = () => { setCategory("all"); setDiet("all"); setDay("all"); };
 
   return (
     <>
-      {/* ------------------------------------------------------ filter bar */}
-      <div className="glass-nav sticky top-[4.25rem] z-30 border-t border-gold/20">
-        <div className="shell">
-          {/* category jump links */}
-          <nav aria-label="Menu sections" className="hide-scrollbar -mx-1 flex gap-1 overflow-x-auto py-3">
-            {NAV.map((n) => (
-              <a
-                key={n.id}
-                href={`#${n.id}`}
-                className="shrink-0 rounded-full px-3.5 py-1.5 text-[0.74rem] font-medium text-green/75 transition-colors duration-300 hover:bg-green hover:text-cream"
-              >
-                {n.title}
-              </a>
-            ))}
-          </nav>
+      {/* ------------------------------------------------ category tabs --- */}
+      <nav aria-label="Menu categories" className="no-scrollbar scroll-cue flex items-center gap-8 overflow-x-auto border-b border-warmgrey">
+        {MENU_TABS.map((t) => {
+          const on = t.id === category;
+          return (
+            <button
+              key={t.id} type="button" onClick={() => setCategory(t.id)}
+              aria-current={on ? "true" : undefined}
+              className={`whitespace-nowrap border-b-2 py-3.5 t-label-lg transition-colors duration-150 ease-out ${
+                on ? "border-olive text-olive" : "border-transparent text-subtle hover:text-charcoal"
+              }`}
+            >
+              {t.label}
+            </button>
+          );
+        })}
+      </nav>
 
-          <div className="flex flex-col gap-3 border-t border-green/10 py-3 lg:flex-row lg:items-center lg:justify-between">
-            {/* diet */}
-            <div className="flex items-center gap-3">
-              <span className="hidden text-[0.64rem] font-semibold uppercase tracking-[0.17em] text-muted sm:inline">
-                Diet
-              </span>
-              <div role="group" aria-label="Filter by diet" className="flex rounded-full border border-green/15 p-0.5">
-                {([
-                  { v: "all" as const, l: "All" },
-                  { v: "veg" as const, l: "Veg" },
-                  { v: "nonveg" as const, l: "Non-veg" },
-                ]).map((o) => (
-                  <button
-                    key={o.v}
-                    onClick={() => setDiet(o.v)}
-                    aria-pressed={diet === o.v}
-                    className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 ${
-                      diet === o.v ? "bg-green text-cream" : "text-muted hover:text-green"
-                    }`}
-                  >
-                    {o.v !== "all" && (
-                      <span className={`mark ${o.v === "veg" ? "mark-veg" : "mark-nonveg"} !h-3 !w-3 ${diet === o.v ? "!text-cream" : ""}`} />
-                    )}
-                    {o.l}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* day */}
-            <div className="flex items-center gap-3">
-              <span className="hidden text-[0.64rem] font-semibold uppercase tracking-[0.17em] text-muted sm:inline">
-                Day
-              </span>
-              <div className="hide-scrollbar flex gap-0.5 overflow-x-auto rounded-full border border-green/15 p-0.5">
+      {/* --------------------------------------------- filters and sort --- */}
+      <section aria-label="Filter and sort" className="flex flex-wrap items-center justify-between gap-4 border-b border-warmgrey py-4">
+        <div className="flex flex-wrap items-center gap-6">
+          <div role="group" aria-label="Dietary filter" className="inline-flex items-center gap-1 rounded border border-warmgrey bg-surface p-1">
+            {([["all", "All"], ["veg", "Veg"], ["nonveg", "Non-Veg"]] as const).map(([v, label]) => {
+              const on = diet === v;
+              return (
                 <button
-                  onClick={() => setDay("all")}
-                  aria-pressed={day === "all"}
-                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 ${
-                    day === "all" ? "bg-green text-cream" : "text-muted hover:text-green"
+                  key={v} type="button" onClick={() => setDiet(v)} aria-pressed={on}
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-sm px-3 t-label-sm transition-colors duration-150 ease-out ${
+                    on ? "bg-olive text-white" : "text-charcoal hover:bg-cream"
                   }`}
                 >
-                  All week
+                  {v !== "all" && (
+                    <span className={`dot ${v === "veg" ? "bg-veg" : "bg-nonveg"} ${on ? "opacity-0" : ""}`} aria-hidden="true" />
+                  )}
+                  {label}
                 </button>
-                {DAYS.map((d) => (
-                  <button
-                    key={d}
-                    onClick={() => setDay(d)}
-                    aria-pressed={day === d}
-                    className={`shrink-0 rounded-full px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.1em] transition-colors duration-300 ${
-                      day === d ? "bg-green text-cream" : "text-muted hover:text-green"
-                    } ${d === kitchenToday() && day !== d ? "text-gold-deep" : ""}`}
-                  >
-                    {DAY_SHORT[d]}
-                  </button>
-                ))}
-              </div>
-            </div>
+              );
+            })}
           </div>
 
-          {filtered && (
-            <p className="pb-3 text-[0.74rem] text-muted">
-              Showing {shown} item{shown === 1 ? "" : "s"}
-              {day !== "all" && <> available on <strong className="font-semibold text-green">{day}</strong></>}
-              {diet !== "all" && <> · {diet === "veg" ? "vegetarian" : "non-vegetarian"} only</>}
-              {" · "}
-              <button
-                onClick={() => { setDiet("all"); setDay("all"); }}
-                className="underline decoration-gold/60 underline-offset-4 transition hover:text-green"
-              >
-                Clear filters
-              </button>
-            </p>
-          )}
+          <div className="flex items-center gap-2">
+            <label htmlFor="day-select" className="t-label-sm text-subtle">Day</label>
+            <select
+              id="day-select" value={day} onChange={(e) => setDay(e.target.value)}
+              className="min-h-11 rounded border border-warmgrey bg-surface px-3 t-label-sm text-charcoal"
+            >
+              <option value="all">All week (Mon – Sat)</option>
+              {DAYS_ALL.map((d) => <option key={d} value={d}>{d}</option>)}
+            </select>
+          </div>
         </div>
-      </div>
 
-      {/* --------------------------------------------------------- sections */}
-      {sections.map((c, ci) => {
-        if (!c.items.length) return null;
-        const photo = CATEGORY_PHOTOS.has(c.id) ? c.image : null;
-        /* One continuous cream surface. These sections used to alternate
-           cream/warm, which banded the page into visibly different colours;
-           a hairline now does the separating that the colour change did. */
-        return (
-          <section
-            key={c.id}
-            id={c.id}
-            className={`stage-cream scroll-mt-40 section-sm ${ci ? "border-t border-green/10" : ""}`}
-          >
-            <div className="shell">
-              <header
-                className={
-                  photo
-                    ? `scene grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 ${
-                        ci % 2 ? "lg:[&>figure]:order-first" : ""
-                      }`
-                    : "scene"
-                }
-              >
-                <div data-stagger>
-                  <div data-anim="fade-up" className="flex items-center gap-4">
-                    <span aria-hidden="true" className="numeral text-[0.76rem] text-gold-deep">
-                      {String(ci + 1).padStart(2, "0")}
-                    </span>
-                    <p className="eyebrow">{c.kicker}</p>
+        <div className="flex items-center gap-4">
+          <span role="status" className="t-label-sm text-subtle">
+            Showing {rows.length} {rows.length === 1 ? "item" : "items"}
+          </span>
+          <div className="flex items-center gap-2">
+            <label htmlFor="sort-select" className="t-label-sm text-subtle">Sort</label>
+            <select
+              id="sort-select" value={sort} onChange={(e) => setSort(e.target.value)}
+              className="min-h-11 rounded border border-warmgrey bg-surface px-3 t-label-sm text-charcoal"
+            >
+              {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+            </select>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------- the grid --- */}
+      {rows.length === 0 ? (
+        <div className="card mt-8 flex flex-col items-center gap-4 p-12 text-center">
+          <h2 className="t-headline-sm text-charcoal">No dishes match these filters</h2>
+          <p className="t-body max-w-md text-subtle">
+            Try clearing the day or dietary filter to see every bowl, wrap and breakfast.
+          </p>
+          <button type="button" onClick={reset} className="btn btn-primary">Reset filters</button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-8 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+          {rows.map((r) => (
+            <article key={r.key} className="card card-hover flex flex-col justify-between overflow-hidden">
+              {/* A photograph only where the kitchen has supplied one. The
+                  27 dishes without one get no image area at all rather than a
+                  placeholder: a page of empty boxes reads as broken, whereas a
+                  typographic card reads as deliberate. "Recommended" sorts the
+                  photographed dishes to the top, so the page opens on pictures
+                  and settles into a clean list. */}
+              {r.image && <DishPhoto src={r.image} alt={`${r.name} from Salsa Salad`} />}
+              <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+                {/* Name and figures stay together; only the price row is
+                    pushed to the foot of the card. A card without a photo is
+                    stretched to match a photographed one in the same row, and
+                    if the macros sat in the lower group that slack opened up
+                    between the dish name and its own nutrition line. */}
+                <div>
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <DietTag diet={r.diet} />
+                    <span className="t-label-sm text-subtle">{r.day}</span>
                   </div>
-                  <h2 data-anim="fade-up" className="h2 mt-4">{c.title}</h2>
-                  <div data-anim="fade-up" className="mt-5 h-px w-14 bg-gold/60" />
-                  <p data-anim="fade-up" className={`lead mt-6 ${photo ? "max-w-md" : "max-w-2xl"}`}>{c.blurb}</p>
+                  <h2 className="t-title text-charcoal">{r.name}</h2>
+                  {r.note && <p className="t-body mt-1 text-subtle">{r.note}</p>}
+                  <div className="mt-3 border-t border-warmgrey pt-3 t-label-sm tabular-nums text-subtle">
+                    {r.size}
+                    {r.kcal !== null && ` • ${r.kcal} kcal`}
+                    {r.protein !== null && ` • ${r.protein}g protein`}
+                    {r.carbs !== undefined && ` • ${r.carbs}g carbs`}
+                    {r.fat !== undefined && ` • ${r.fat}g fat`}
+                  </div>
                 </div>
-
-                {photo && (
-                  <figure data-enter3d className="keyline keyline-inset rounded-[3px] p-2.5">
-                    <span className="relative block aspect-[785/417] w-full overflow-hidden rounded-[2px]">
-                      <Image
-                        src={photo}
-                        alt={`${c.title} from Salsa Salad`}
-                        fill
-                        sizes="(max-width: 1024px) 92vw, 46vw"
-                        className="object-cover"
-                      />
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="t-title tabular-nums text-olive">
+                      {r.price !== null ? rupees(r.price) : "Price TBC"}
                     </span>
-                  </figure>
-                )}
-              </header>
-
-              <div data-stagger="0.06" className="mt-12 border-t border-green/10">
-                {c.items.map((item) => (
-                  <ItemRow key={item.id} item={item} categoryId={c.id} />
-                ))}
-              </div>
-
-              {c.id === "fruit-bowl" && (
-                <p className="mt-6 text-[0.8rem] text-muted">
-                  Booster drinks are extra and can be added to any order.
-                </p>
-              )}
-            </div>
-          </section>
-        );
-      })}
-
-      {/* --------------------------------------------------------- boosters */}
-      {diet !== "nonveg" && boosters.length > 0 && (
-        <section id="booster-drinks" className="stage-deep grain relative scroll-mt-40 overflow-hidden">
-          <div className="shell relative z-10 section-sm">
-            <div>
-              <div data-stagger>
-                <div data-anim="fade-up" className="flex items-center gap-4">
-                  <span className="numeral text-[0.76rem] text-gold-light">06</span>
-                  <p className="eyebrow eyebrow-light">Optional extra</p>
-                </div>
-                <h2 data-anim="fade-up" className="h2 mt-4">Booster Drinks</h2>
-                <div data-anim="fade-up" className="mt-5 h-px w-14 bg-gold-light/60" />
-                <p data-anim="fade-up" className="lead mt-6 max-w-2xl">
-                  Cold fresh juice, 750 mL, pressed the morning it goes out. One for each day, and you can
-                  add it to any order or plan.
-                </p>
-                <div data-anim="fade-up" className="mt-7">
-                  <Pending className="!border-gold-light/50 !bg-gold-light/10 !text-gold-light">
-                    Price to be confirmed
-                  </Pending>
+                    <button
+                      type="button"
+                      onClick={() => add({ key: r.key, name: r.name, day: r.day, unitPrice: r.price })}
+                      className="btn btn-primary min-h-10 px-4 py-2 text-[13px]"
+                    >
+                      Add to order
+                    </button>
+                  </div>
                 </div>
               </div>
-
-            </div>
-
-            <ul data-stagger className="mt-14 grid gap-px bg-cream/12 sm:grid-cols-2 lg:grid-cols-3 [&>*]:bg-green">
-              {boosters.map((b) => (
-                <li key={b.id} data-anim="fade-up" className="flex items-start justify-between gap-5 p-7">
-                  <div className="min-w-0">
-                    <p className="text-[0.64rem] font-semibold uppercase tracking-[0.19em] text-cream/70">
-                      {b.day}
-                    </p>
-                    <p className="mt-3 flex items-start gap-2.5 font-serif text-[1.1rem] leading-snug text-cream">
-                      <span className="mt-[0.5em] h-2 w-2 shrink-0 rounded-full" style={{ background: b.accent }} />
-                      {b.name}
-                    </p>
-                    <p className="mt-2.5 text-[0.72rem] text-cream/70">750 mL · fresh juice</p>
-                  </div>
-                  <button
-                    onClick={() =>
-                      add({
-                        key: `booster-${b.id}`,
-                        name: b.name,
-                        size: "750 mL",
-                        day: b.day,
-                        unitPrice: BOOSTER_PRICE,
-                        meta: "booster",
-                      })
-                    }
-                    className="btn btn-sm btn-outline-light shrink-0"
-                  >
-                    Add
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {shown === 0 && (
-        <section className="stage-cream section">
-          <div className="shell text-center">
-            <h2 className="h3">Nothing matches those filters.</h2>
-            <p className="body mx-auto mt-4 max-w-md">
-              Try another day, or switch the diet filter back to all.
-            </p>
-            <button onClick={() => { setDiet("all"); setDay("all"); }} className="btn btn-outline mt-8">
-              Clear filters
-            </button>
-          </div>
-        </section>
+            </article>
+          ))}
+        </div>
       )}
     </>
   );
