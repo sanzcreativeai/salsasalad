@@ -1,7 +1,10 @@
 import json
 from playwright.sync_api import sync_playwright
 
-AXE = "/home/claude/salsa-salad/node_modules/axe-core/axe.min.js"
+import pathlib
+# Resolve relative to this file so the suite runs from any checkout.
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+AXE = str(ROOT / "node_modules" / "axe-core" / "axe.min.js")
 PAGES = ["/","/story/","/menu/","/plans/","/delivery/","/dietitian/","/contact/"]
 
 with sync_playwright() as p:

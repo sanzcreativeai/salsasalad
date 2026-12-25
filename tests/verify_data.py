@@ -1,3 +1,4 @@
+import pathlib
 """Cross-check the site's figures against the brief PDF, independently of how
 they were typed into lib/data.ts. Exits non-zero on any mismatch."""
 import re, subprocess, sys
@@ -6,7 +7,7 @@ brief = subprocess.run(
     ["pdftotext","-layout","/mnt/user-data/uploads/f9f3253b-Salsa_Salad_Website_Brief.pdf","-"],
     capture_output=True, text=True).stdout
 flat = re.sub(r"\n\s+", " ", brief)
-src  = open("/home/claude/salsa-salad/lib/data.ts").read()
+src  = open(pathlib.Path(__file__).resolve().parent.parent / "lib" / "data.ts").read()
 
 problems, checked = [], 0
 
