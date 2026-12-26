@@ -35,14 +35,14 @@ export default function StoryPage() {
         image="/images/founder-jemima.webp"
         imageWidth={900}
         imageHeight={1125}
-        imageAlt={`${BRAND.founder}, founder of ${BRAND.name}, with bowls in the Karapakkam kitchen`}
+        imageAlt={`${BRAND.founder}, founder of ${BRAND.name}, with bowls in the OMR kitchen`}
       />
 
       <section className="border-b border-warmgrey">
         <div className="shell grid grid-cols-1 gap-10 py-12 lg:grid-cols-[0.8fr_1fr] lg:py-16">
           <div data-reveal>
             <h2 className="t-headline text-olive">How Salsa Salad started</h2>
-            <p className="mt-2 t-label-sm text-subtle">{BRAND.founder} • Founder, Karapakkam</p>
+            <p className="mt-2 t-label-sm text-subtle">{BRAND.founder} • Founder, Chennai</p>
           </div>
           <div data-reveal data-reveal-delay="60" className="flex flex-col gap-4">
             <p className="t-body-lg text-charcoal">
@@ -86,7 +86,7 @@ export default function StoryPage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1fr]">
             <h2 data-reveal className="t-headline text-olive">Behind the food</h2>
             <p data-reveal data-reveal-delay="60" className="t-body-lg text-charcoal">
-              Our kitchen in Karapakkam runs on a six-day rhythm, Monday to Saturday, so nothing repeats across the
+              Our kitchen on OMR runs on a six-day rhythm, Monday to Saturday, so nothing repeats across the
               week. Breakfast oats are soaked overnight and finished in the morning to reach you before 9 AM; lunch
               and dinner bowls are packed fresh in 750 mL containers.
             </p>

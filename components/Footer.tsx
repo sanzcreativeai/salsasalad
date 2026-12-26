@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { BRAND, DELIVERY } from "@/lib/data";
 
 /**
@@ -13,7 +14,13 @@ export default function Footer() {
     <footer className="bg-olive text-white">
       <div className="shell grid grid-cols-1 gap-8 py-12 sm:grid-cols-2 lg:grid-cols-12">
         <div className="flex flex-col gap-3 lg:col-span-4">
-          <span className="t-headline-sm text-white">{BRAND.name}</span>
+          <div className="flex items-center gap-3">
+            <Image
+              src="/images/logo-mark-108.webp" alt="" aria-hidden="true"
+              width={130} height={108} className="h-10 w-auto shrink-0"
+            />
+            <span className="t-headline-sm text-white">{BRAND.name}</span>
+          </div>
           <p className="t-body max-w-xs text-sage">
             {BRAND.tagline} Made fresh in {BRAND.kitchen.split(",")[0]}, {BRAND.city} since {BRAND.founded}.
           </p>
@@ -48,7 +55,7 @@ export default function Footer() {
 
       <div className="border-t border-[color:var(--color-olive-hover)]">
         <div className="shell flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <span className="t-label-sm text-sage">© {year} {BRAND.name}. Karapakkam, {BRAND.city}.</span>
+          <span className="t-label-sm text-sage">© {year} {BRAND.name}. OMR, {BRAND.city}.</span>
           <span className="t-label-sm text-sage">Delivery across OMR, Perungudi, Sholinganallur &amp; Navalur</span>
         </div>
       </div>

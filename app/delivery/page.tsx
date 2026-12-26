@@ -27,7 +27,7 @@ export default function DeliveryPage() {
       ]))} />
 
       <PageHero
-        eyebrow="Delivery • Karapakkam & OMR, Chennai"
+        eyebrow="Delivery • OMR, Chennai"
         title="Fresh food, delivered to your doorstep."
         blurb="Your favourite Salsa Salad meals, prepared with care and delivered conveniently."
         actions={<>
@@ -46,13 +46,13 @@ export default function DeliveryPage() {
             <SectionHead
               eyebrow="Chennai service area"
               title="Where we deliver"
-              blurb="All orders are freshly prepared in and dispatched from our kitchen in Karapakkam, Chennai."
+              blurb="All orders are freshly prepared in and dispatched from our kitchen on OMR, Chennai."
             />
 
             <div data-reveal className="card flex flex-col gap-3 p-6">
               <div className="flex items-center justify-between gap-4 border-b border-warmgrey pb-3">
                 <div>
-                  <h3 className="t-headline-sm text-olive">Within {DELIVERY.freeRadiusKm} km of Karapakkam</h3>
+                  <h3 className="t-headline-sm text-olive">Within {DELIVERY.freeRadiusKm} km of our kitchen</h3>
                   <p className="t-body text-subtle">Confirmed free-delivery neighbourhoods</p>
                 </div>
                 <span className="tag shrink-0 bg-sage text-olive">Free</span>

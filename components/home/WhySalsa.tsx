@@ -1,12 +1,12 @@
 const REASONS = [
   { title: "Freshly prepared",
-    body: "Cooked every morning in our Karapakkam kitchen, Monday to Saturday, never stored overnight." },
+    body: "Cooked every morning in our OMR kitchen, Monday to Saturday, never stored overnight." },
   { title: "Real ingredients",
     body: "Crisp vegetables, quality protein, soaked oats and house-made dressings with nothing artificial." },
   { title: "Transparent nutrition",
     body: "Calories and protein are printed on every bowl, breakfast and wrap, so you know what is on your plate." },
   { title: "Convenient delivery",
-    body: "Free within 5 km of Karapakkam, and ₹10 per extra kilometre. Breakfast and lunch by 9 AM; dinner by 6 PM." },
+    body: "Free within 5 km of our OMR kitchen, and ₹10 per extra kilometre. Breakfast and lunch by 9 AM; dinner by 6 PM." },
 ];
 
 export default function WhySalsa() {

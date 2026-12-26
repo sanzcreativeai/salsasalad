@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MessageCircle, Menu as MenuIcon, X } from "lucide-react";
@@ -33,8 +34,21 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-30 border-b border-warmgrey bg-surface">
       <div className="shell flex h-20 items-center justify-between gap-6">
-        <Link href="/" className="t-headline-sm text-olive">
-          {BRAND.name}
+        {/* The supplied logo is a circular badge with the brand name set
+            inside it. At nav height that lettering would be about three
+            pixels tall — unreadable, and the name would read twice beside
+            the wordmark. So the badge's bowl is used as the mark and the
+            name stays as live text, which also keeps it selectable and
+            readable to a screen reader. */}
+        <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <Image
+            src="/images/logo-mark-108.webp" alt="" aria-hidden="true"
+            width={130} height={108} priority
+            className="h-8 w-auto shrink-0 sm:h-9"
+          />
+          {/* nowrap: with the mark beside it, "Salsa Salad" broke onto two
+              lines at 390px and doubled the header's height. */}
+          <span className="t-headline-sm whitespace-nowrap text-olive">{BRAND.name}</span>
         </Link>
 
         {/* Desktop navigation. Their design shows all seven links inline;
@@ -57,10 +71,14 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+          <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer"
+             aria-label="Order on WhatsApp" className="btn btn-primary">
             <MessageCircle size={18} aria-hidden="true" />
+            {/* On a 360px phone the mark, the wordmark, this label and the
+                menu button together overran the row by 23px. Below 400px the
+                button is the icon alone; its name is carried by aria-label. */}
             <span className="hidden sm:inline">Order on WhatsApp</span>
-            <span className="sm:hidden">Order</span>
+            <span className="hidden min-[400px]:inline sm:hidden">Order</span>
           </a>
 
           <button

@@ -23,7 +23,7 @@ export const BRAND = {
   founded: 2024,
   founder: "Jemima",
   city: "Chennai",
-  kitchen: "Karapakkam, Chennai, Tamil Nadu, India",
+  kitchen: "OMR, Chennai, Tamil Nadu, India",
   phone: "+91 70102 62208",
   phoneHref: "tel:+917010262208",
   whatsapp: "https://wa.me/917010262208",
@@ -240,17 +240,17 @@ export const FAQS = {
     { q: "Can I mix vegetarian and non-vegetarian meals?",
       a: "Plan prices are set per diet, but message us on WhatsApp with what you would like and we will work out the right plan and total with you." },
     { q: "Is delivery included in the plan price?",
-      a: "Yes, delivery is free within 5 km of our Karapakkam kitchen. Beyond that it is ₹10 for every additional kilometre. Breakfast and lunch arrive before 9:00 AM; dinner arrives before 6:00 PM." },
+      a: "Yes, delivery is free within 5 km of our OMR kitchen. Beyond that it is ₹10 for every additional kilometre. Breakfast and lunch arrive before 9:00 AM; dinner arrives before 6:00 PM." },
     { q: "How do I pay for a meal plan?",
       a: "Meal plans are paid in advance. Nothing is charged online — we confirm your total and share payment details when we reply to your WhatsApp message." },
   ],
   delivery: [
     { q: "Do you deliver to my area?",
-      a: "We deliver from our Karapakkam kitchen across OMR and the surrounding Chennai neighbourhoods. Share your pin on WhatsApp if you would like us to check your exact address." },
+      a: "We deliver from our kitchen on OMR and across the surrounding Chennai neighbourhoods. Share your pin on WhatsApp if you would like us to check your exact address." },
     { q: "How do I place an order?",
       a: "Pick your meals from the menu or choose a meal plan, then message us on WhatsApp with your selection and delivery address. Your order is confirmed once we reply." },
     { q: "What are your delivery charges?",
-      a: "Delivery is free within 5 km of our Karapakkam kitchen. Beyond 5 km the charge is ₹10 for every additional kilometre." },
+      a: "Delivery is free within 5 km of our OMR kitchen. Beyond 5 km the charge is ₹10 for every additional kilometre." },
     { q: "Can I schedule an order?",
       a: "Yes. Message us ahead of time to schedule your delivery for the morning window (before 9:00 AM) or the evening one (before 6:00 PM), or choose a recurring 3, 6, 12 or 24-day plan." },
   ],
@@ -260,7 +260,7 @@ export const FAQS = {
     { q: "How do meal plans work?",
       a: "Choose 1, 3, 6, 12 or 24-day plans for breakfast, lunch, dinner or a combination. Recurring plans are paid in advance and delivered Monday to Saturday." },
     { q: "Where and when do you deliver?",
-      a: "From Karapakkam across OMR and the surrounding neighbourhoods, Monday to Saturday: breakfast and lunch before 9:00 AM, dinner before 6:00 PM. Free within 5 km, ₹10 per additional kilometre." },
+      a: "From our OMR kitchen across the surrounding neighbourhoods, Monday to Saturday: breakfast and lunch before 9:00 AM, dinner before 6:00 PM. Free within 5 km, ₹10 per additional kilometre." },
     { q: "How do I place an order?",
       a: "Message us on WhatsApp with your meal selection and delivery address. Your order is confirmed once our team replies." },
     { q: "Where can I see nutrition information?",
@@ -397,7 +397,7 @@ export const DELIVERY = {
   perExtraKm: 10,
 } as const;
 
-/** Delivery charge for a given distance from the Karapakkam kitchen. */
+/** Delivery charge for a given distance from the kitchen. */
 export function deliveryCharge(km: number): number {
   if (!Number.isFinite(km) || km <= DELIVERY.freeRadiusKm) return 0;
   return Math.ceil(km - DELIVERY.freeRadiusKm) * DELIVERY.perExtraKm;

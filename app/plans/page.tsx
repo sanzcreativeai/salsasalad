@@ -161,7 +161,7 @@ export default function PlansPage() {
             {[
               ["Less daily planning", "Decide once for the week or month instead of working out lunch and dinner every morning."],
               ["Consistent meal choices", "A rotating Monday-to-Saturday menu with clear calories and protein on every 750 mL bowl."],
-              ["Convenient ordering", "Door-to-door delivery included within 5 km of Karapakkam, with flexible day scheduling."],
+              ["Convenient ordering", "Door-to-door delivery included within 5 km of our OMR kitchen, with flexible day scheduling."],
             ].map(([t, b], i) => (
               <div key={t} data-reveal data-reveal-delay={i * 60} className="border-t border-olive pt-4">
                 <h3 className="t-title text-olive">{t}</h3>

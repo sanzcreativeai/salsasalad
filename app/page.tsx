@@ -4,8 +4,7 @@ import Favourites from "@/components/home/Favourites";
 import ExploreMenu from "@/components/home/ExploreMenu";
 import WhySalsa from "@/components/home/WhySalsa";
 import WeekRail from "@/components/home/WeekRail";
-import PlansTeaser from "@/components/home/PlansTeaser";
-import FounderStory from "@/components/home/FounderStory";
+import Subscriptions from "@/components/home/Subscriptions";
 import CTABand from "@/components/CTABand";
 
 export default function HomePage() {
@@ -19,8 +18,7 @@ export default function HomePage() {
       <ExploreMenu />
       <WhySalsa />
       <WeekRail />
-      <PlansTeaser />
-      <FounderStory />
+      <Subscriptions />
       <CTABand />
     </>
   );

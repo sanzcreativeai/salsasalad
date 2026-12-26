@@ -21,7 +21,7 @@ export default function ContactPage() {
       ]))} />
 
       <PageHero
-        eyebrow={`Contact • Karapakkam, ${BRAND.city}`}
+        eyebrow={`Contact • OMR, ${BRAND.city}`}
         title="We'd love to hear from you."
         blurb="Questions about our menu, meal plans or delivery? We're just a message away. No call centre — you'll be speaking directly with the team who prepares your food."
       />

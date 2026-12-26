@@ -28,7 +28,7 @@ export default function Favourites() {
           <div data-reveal>
             <h2 className="t-headline text-charcoal">Signature favourites</h2>
             <p className="t-body mt-2 max-w-2xl text-subtle">
-              Prepared fresh each morning in our Karapakkam kitchen, with calories and protein listed on every box.
+              Prepared fresh each morning in our OMR kitchen, with calories and protein listed on every box.
             </p>
           </div>
           <Link href="/menu/" className="t-label inline-flex items-center gap-1.5 text-olive underline underline-offset-4">

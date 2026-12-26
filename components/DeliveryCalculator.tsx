@@ -12,7 +12,7 @@ export default function DeliveryCalculator() {
   return (
     <div className="keyline keyline-inset rounded-[3px] bg-white p-7 sm:p-9">
       <p className="eyebrow">Delivery charge</p>
-      <h3 className="h3 mt-4">How far are you from Karapakkam?</h3>
+      <h3 className="h3 mt-4">How far are you from our OMR kitchen?</h3>
 
       <div className="mt-8">
         <label htmlFor="km" className="flex items-baseline justify-between gap-4">
